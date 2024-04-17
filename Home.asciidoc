@@ -7,12 +7,12 @@ toc::[]
 RWR is a powerful and flexible configuration management tool designed for those who like to hop around and reinstall frequently, regardless of whether it's Linux, macOS, or Windows. It simplifies the process of setting up and maintaining your system by using blueprint-based configurations.
 
 == Quick Start Guide
+- link:quick-start[Quick Start Guide]: Get up and running with RWR quickly by following this concise guide.
 
-link:quick-start[Quick Start Guide]: Get up and running with RWR quickly by following this concise guide.
 == How the CLI Works
+- link:cli/commands[Commands and Flags]: Learn about the available commands in the RWR CLI and their respective flags.
+- link:cli/config[Configuration File]: Understand how to configure RWR through the configuration file.
 
-link:cli/commands[Commands and Flags]: Learn about the available commands in the RWR CLI and their respective flags.
-link:cli/config[Configuration File]: Understand how to configure RWR through the configuration file.
 == The Init File
 The link:init-file[Init File] is the main entry point for your blueprints and defines the order of execution. This section will cover its structure and functionality.
 
@@ -25,36 +25,37 @@ Get a link:blueprints/overview[general overview of Blueprints] and how they are 
 == Blueprint Types
 RWR supports various blueprint types for managing different aspects of your system. Each blueprint type has its own page with detailed information:
 
-link:blueprints/packages[Packages Blueprint]
-link:blueprints/repositories[Repositories Blueprint]
-link:blueprints/files[Files Blueprint]
-link:blueprints/directories[Directories Blueprint]
-link:blueprints/services[Services Blueprint]
-link:blueprints/templates[Templates Blueprint]
-link:blueprints/configuration[Configuration Blueprint]
-link:blueprints/git[Git Blueprint]
-link:blueprints/scripts[Scripts Blueprint]
-link:blueprints/users[Users and Groups Blueprint]
+- link:blueprints/packages[Packages Blueprint]
+- link:blueprints/repositories[Repositories Blueprint]
+- link:blueprints/files[Files Blueprint]
+- link:blueprints/directories[Directories Blueprint]
+- link:blueprints/services[Services Blueprint]
+- link:blueprints/templates[Templates Blueprint]
+- link:blueprints/configuration[Configuration Blueprint]
+- link:blueprints/git[Git Blueprint]
+- link:blueprints/scripts[Scripts Blueprint]
+- link:blueprints/users[Users and Groups Blueprint]
+
 Each blueprint type page will cover:
 
-Required and optional settings
-Explanation of each setting
-Examples in YAML, JSON, and TOML formats
+- Required and optional settings
+- Explanation of each setting
+- Examples in YAML, JSON, and TOML formats
+
 == Variables and Templating
+- link:variables-and-templating[Variables and Templating]: Learn how to use variables and templating in blueprints to make them more dynamic and reusable.
 
-link:variables-and-templating[Variables and Templating]: Learn how to use variables and templating in blueprints to make them more dynamic and reusable.
 == Best Practices
+- link:best-practices[Best Practices]: Discover best practices and recommendations for organizing blueprints and managing configurations across different environments.
 
-link:best-practices[Best Practices]: Discover best practices and recommendations for organizing blueprints and managing configurations across different environments.
 == Extending RWR
+- link:extending/new-processor[Adding a New Processor]
+- link:extending/new-package-manager[Adding a New Installable Package Manager]
 
-link:extending/new-processor[Adding a New Processor]
-link:extending/new-package-manager[Adding a New Installable Package Manager]
 == Troubleshooting
 Check out the link:troubleshooting[Troubleshooting] section for common issues and solutions.
 
 == Additional Resources
-
-link:resources/faq[Frequently Asked Questions (FAQ)]
-link:resources/known-issues[Known Issues]
-link:resources/glossary[Glossary]
+- link:resources/faq[Frequently Asked Questions (FAQ)]
+- link:resources/known-issues[Known Issues]
+- link:resources/glossary[Glossary]

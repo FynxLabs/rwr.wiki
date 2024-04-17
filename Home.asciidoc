@@ -36,12 +36,6 @@ RWR supports various blueprint types for managing different aspects of your syst
 - link:blueprints/scripts[Scripts Blueprint]
 - link:blueprints/users[Users and Groups Blueprint]
 
-Each blueprint type page will cover:
-
-- Required and optional settings
-- Explanation of each setting
-- Examples in YAML, JSON, and TOML formats
-
 == Variables and Templating
 - link:variables-and-templating[Variables and Templating]: Learn how to use variables and templating in blueprints to make them more dynamic and reusable.
 

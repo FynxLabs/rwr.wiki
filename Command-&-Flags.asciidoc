@@ -1,4 +1,3 @@
-= Commands and Flags
 The Rinse, Wash, Repeat (RWR) CLI provides a set of commands and flags to manage your system's configuration. This page describes the available commands and their associated flags.
 
 == Global Flags

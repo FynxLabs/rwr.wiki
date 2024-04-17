@@ -1,4 +1,3 @@
-= Rinse, Wash, Repeat (RWR) Documentation
 Welcome to the Rinse, Wash, Repeat (RWR) documentation! This wiki aims to provide comprehensive information about using and extending the RWR configuration management tool.
 
 toc::[]

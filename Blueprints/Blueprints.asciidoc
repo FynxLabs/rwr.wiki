@@ -1,4 +1,3 @@
-= Blueprints Overview
 Blueprints are the core of Rinse, Wash, Repeat (RWR) and define how your system should be configured. They are written in YAML, JSON, or TOML format and are processed by RWR to manage various aspects of your system, such as packages, repositories, files, services, and more.
 
 == Blueprint Structure

@@ -1,0 +1,119 @@
+The Packages Blueprint allows you to manage packages on your system using RWR. You can specify packages to be installed or removed using various package managers.
+
+== Blueprint Structure
+The Packages Blueprint has the following structure:
+
+[source, yaml]
+----
+packages:
+  - name: package1
+    action: install
+    package_manager: apt
+    elevated: true
+  - name: package2
+    action: remove
+    package_manager: brew
+  - names:
+      - package3
+      - package4
+    action: install
+    package_manager: chocolatey
+    elevated: false
+----
+
+== Blueprint Settings
+The Packages Blueprint supports the following settings:
+
+[cols="1,1,3", options="header"]
+|===
+| Setting | Required | Description
+| `name` | Yes, if `names` is not provided | The name of the package to manage
+| `names` | Yes, if `name` is not provided | A list of package names to manage
+| `action` | Yes | The action to perform on the package(s) (`install` or `remove`)
+| `package_manager` | No | The package manager to use (e.g., `apt`, `brew`, `chocolatey`)
+| `elevated` | No | Whether to run the package manager with elevated privileges (default: `false`)
+|===
+
+Note that you must provide either `name` or `names` for each package entry. If both are provided, `names` will take precedence.
+
+== Supported Package Managers
+RWR supports the following package managers out of the box:
+
+- `apt` (Linux)
+- `brew` (macOS, Linux)
+- `chocolatey` (Windows)
+- `dnf` (Linux)
+- `yum` (Linux)
+- `pacman` (Linux)
+- `zypper` (Linux)
+- `emerge` (Linux)
+- `nix` (Linux, macOS)
+- `scoop` (Windows)
+- `winget` (Windows)
+
+If a package manager is not specified, RWR will attempt to use the default package manager for the current operating system.
+
+== Examples
+Here are some examples of using the Packages Blueprint in different formats:
+
+=== YAML
+[source, yaml]
+----
+packages:
+  - name: git
+    action: install
+    package_manager: apt
+    elevated: true
+  - names:
+      - curl
+      - wget
+    action: install
+    package_manager: brew
+----
+
+=== JSON
+[source, json]
+----
+{
+  "packages": [
+    {
+      "name": "git",
+      "action": "install",
+      "package_manager": "apt",
+      "elevated": true
+    },
+    {
+      "names": [
+        "curl",
+        "wget"
+      ],
+      "action": "install",
+      "package_manager": "brew"
+    }
+  ]
+}
+----
+
+=== TOML
+[source, toml]
+----
+[[packages]]
+name = "git"
+action = "install"
+package_manager = "apt"
+elevated = true
+
+[[packages]]
+names = ["curl", "wget"]
+action = "install"
+package_manager = "brew"
+----
+
+These examples demonstrate how to specify packages to be installed using different package managers and formats.
+
+== Additional Notes
+- If a package is already installed, RWR will skip the installation process for that package.
+- When removing packages, RWR will ignore any packages that are not currently installed.
+- If a package manager is not available on the system, RWR will skip the package management process and log a warning.
+
+For more information on using the Packages Blueprint in your RWR configuration, please refer to the link:blueprints/overview[Blueprints Overview] and the link:cli/commands[Commands and Flags] pages.

@@ -1,4 +1,3 @@
-= Configuration File
 The Rinse, Wash, Repeat (RWR) configuration file (`config.yaml`) is used to store settings and preferences for the RWR tool. This page describes the structure and options available in the configuration file.
 
 == File Location

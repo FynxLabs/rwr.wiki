@@ -1,4 +1,3 @@
-= Init File
 The Init file is the main entry point for your RWR blueprints. It defines the configuration settings for RWR and specifies the order of execution for the blueprints. This page describes the structure and options available in the Init file.
 
 == File Format

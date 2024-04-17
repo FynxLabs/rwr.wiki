@@ -1,4 +1,3 @@
-= Quick Start Guide
 This guide will help you get started with Rinse, Wash, Repeat (RWR) quickly. You'll learn how to install RWR, set up a basic configuration, and run your first blueprint.
 
 == Prerequisites

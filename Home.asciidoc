@@ -1,0 +1,62 @@
+= Rinse, Wash, Repeat (RWR) Documentation
+
+Welcome to the Rinse, Wash, Repeat (RWR) documentation! This wiki aims to provide comprehensive information about using and extending the RWR configuration management tool.
+
+toc::[]
+
+== Introduction
+
+RWR is a powerful and flexible configuration management tool designed for those who like to hop around and reinstall frequently, regardless of whether it's Linux, macOS, or Windows. It simplifies the process of setting up and maintaining your system by using blueprint-based configurations.
+
+== How the CLI Works
+
+- link:cli/commands[Commands and Flags]: Learn about the available commands in the RWR CLI and their respective flags.
+- link:cli/config[Configuration File]: Understand how to configure RWR through the configuration file.
+
+== The Init File
+
+The link:init-file[Init File] is the main entry point for your blueprints and defines the order of execution. This section will cover its structure and functionality.
+
+== The Bootstrap Process
+
+The link:bootstrap[Bootstrap Process] is responsible for setting up the initial system configuration. Learn how it works and how to define the bootstrap file.
+
+== Blueprints Overview
+
+Get a link:blueprints/overview[general overview of Blueprints] and how they are used to manage your system's configuration.
+
+== Blueprint Types
+
+RWR supports various blueprint types for managing different aspects of your system. Each blueprint type has its own page with detailed information:
+
+- link:blueprints/packages[Packages Blueprint]
+- link:blueprints/repositories[Repositories Blueprint]
+- link:blueprints/files[Files Blueprint]
+- link:blueprints/directories[Directories Blueprint]
+- link:blueprints/services[Services Blueprint]
+- link:blueprints/templates[Templates Blueprint]
+- link:blueprints/configuration[Configuration Blueprint]
+- link:blueprints/git[Git Blueprint]
+- link:blueprints/scripts[Scripts Blueprint]
+- link:blueprints/users[Users and Groups Blueprint]
+
+Each blueprint type page will cover:
+
+- Required and optional settings
+- Explanation of each setting
+- Examples in YAML, JSON, and TOML formats
+
+== Extending RWR
+
+- link:extending/new-processor[Adding a New Processor]
+- link:extending/new-package-manager[Adding a New Installable Package Manager]
+
+== Troubleshooting
+
+Check out the link:troubleshooting[Troubleshooting] section for common issues and solutions.
+
+== Additional Resources
+
+- link:resources/faq[Frequently Asked Questions (FAQ)]
+- link:resources/known-issues[Known Issues]
+- link:resources/glossary[Glossary]

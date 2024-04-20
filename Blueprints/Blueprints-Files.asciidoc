@@ -1,0 +1,130 @@
+The Files Blueprint in Rinse, Wash, Repeat (RWR) allows you to manage files on your system. You can copy, move, delete, create, and modify files using this blueprint type.
+
+== Blueprint Structure
+The Files Blueprint has the following structure:
+
+[source, yaml]
+----
+files:
+  - name: <file_name>
+    action: <action>
+    source: <source_path>
+    target: <target_path>
+    content: <file_content>
+    owner: <owner>
+    group: <group>
+    mode: <mode>
+    elevated: <elevated>
+----
+
+== Blueprint Settings
+The following settings are available for the Files Blueprint:
+
+[cols="1,1,3", options="header"]
+|===
+| Setting | Required | Description
+| `name` | Yes | The name of the file.
+| `action` | Yes | The action to perform on the file. Valid values are `copy`, `move`, `delete`, `create`, `chmod`, `chown`, and `chgrp`.
+| `source` | No | The source path of the file. Required for `copy` and `move` actions.
+| `target` | Yes | The target path of the file.
+| `content` | No | The content of the file. Used for the `create` action.
+| `owner` | No | The owner of the file. Used for the `chown` action.
+| `group` | No | The group of the file. Used for the `chgrp` action.
+| `mode` | No | The file mode in octal notation. Used for the `chmod` action.
+| `elevated` | No | Whether to perform the action with elevated privileges. Defaults to `false`.
+|===
+
+== Examples
+Here are some examples of using the Files Blueprint in different formats:
+
+=== YAML
+[source, yaml]
+----
+files:
+  - name: config.ini
+    action: copy
+    source: /path/to/source/config.ini
+    target: /path/to/destination/
+  - name: old_file.txt
+    action: delete
+    target: /path/to/old_file.txt
+  - name: new_file.txt
+    action: create
+    target: /path/to/new_file.txt
+    content: |
+      This is the content of the new file.
+      It can span multiple lines.
+  - name: script.sh
+    action: chmod
+    target: /path/to/script.sh
+    mode: 0755
+----
+
+=== JSON
+[source, json]
+----
+{
+  "files": [
+    {
+      "name": "config.ini",
+      "action": "copy",
+      "source": "/path/to/source/config.ini",
+      "target": "/path/to/destination/"
+    },
+    {
+      "name": "old_file.txt",
+      "action": "delete",
+      "target": "/path/to/old_file.txt"
+    },
+    {
+      "name": "new_file.txt",
+      "action": "create",
+      "target": "/path/to/new_file.txt",
+      "content": "This is the content of the new file.\nIt can span multiple lines."
+    },
+    {
+      "name": "script.sh",
+      "action": "chmod",
+      "target": "/path/to/script.sh",
+      "mode": 493
+    }
+  ]
+}
+----
+
+=== TOML
+[source, toml]
+----
+[[files]]
+name = "config.ini"
+action = "copy"
+source = "/path/to/source/config.ini"
+target = "/path/to/destination/"
+
+[[files]]
+name = "old_file.txt"
+action = "delete"
+target = "/path/to/old_file.txt"
+
+[[files]]
+name = "new_file.txt"
+action = "create"
+target = "/path/to/new_file.txt"
+content = """
+This is the content of the new file.
+It can span multiple lines.
+"""
+
+[[files]]
+name = "script.sh"
+action = "chmod"
+target = "/path/to/script.sh"
+mode = 0o755
+----
+
+== Notes
+- The `chmod`, `chown`, and `chgrp` actions require elevated privileges to modify file permissions and ownership.
+- When using the `create` action, the target directory must exist. RWR will not automatically create missing directories.
+- File modes for the `chmod` action can be specified in octal notation (e.g., `0644`) or as a decimal value (e.g., `420`).
+
+For more information on using the Files Blueprint in your RWR configuration, please refer to the link:blueprints/overview[Blueprints Overview] and the link:best-practices[Best Practices] guide.

@@ -1,0 +1,141 @@
+The Users and Groups blueprint allows you to manage user accounts and groups on your system. You can create users, assign them to groups, and set their properties such as password, shell, and home directory.
+
+== Blueprint Structure
+The Users and Groups blueprint has the following structure:
+
+[source, yaml]
+----
+users:
+  - name: john
+    action: create
+    password: "$6$mysecretpassword"
+    groups:
+      - users
+      - developers
+    shell: /bin/bash
+    home: /home/john
+
+  - name: jane
+    action: create
+    password: "$6$myotherpassword"
+    groups:
+      - users
+      - designers
+    shell: /bin/zsh
+    home: /home/jane
+
+groups:
+  - name: developers
+    action: create
+
+  - name: designers
+    action: create
+----
+
+== Blueprint Settings
+The following settings are available for the Users and Groups blueprint:
+
+=== `users`
+An array of user objects representing the user accounts to manage.
+
+==== `name`
+The username for the user account.
+
+==== `action`
+The action to perform on the user account. Currently, only the `create` action is supported.
+
+==== `password`
+The encrypted password for the user account. You can generate an encrypted password using tools like `mkpasswd` or `openssl passwd`.
+
+==== `groups`
+An array of group names to which the user should belong.
+
+==== `shell`
+The login shell for the user account.
+
+==== `home`
+The home directory for the user account.
+
+=== `groups`
+An array of group objects representing the groups to manage.
+
+==== `name`
+The name of the group.
+
+==== `action`
+The action to perform on the group. Currently, only the `create` action is supported.
+
+== Supported Platforms
+The Users and Groups blueprint is supported on the following platforms:
+
+- Linux
+- macOS
+
+Note that on Windows, creating users and groups is not supported by RWR.
+
+== Examples
+Here are a few examples of using the Users and Groups blueprint in different formats:
+
+=== YAML
+[source, yaml]
+----
+users:
+  - name: alice
+    action: create
+    password: "$6$secretpassword"
+    groups:
+      - users
+      - admin
+    shell: /bin/bash
+    home: /home/alice
+
+groups:
+  - name: admin
+    action: create
+----
+
+=== JSON
+[source, json]
+----
+{
+  "users": [
+    {
+      "name": "bob",
+      "action": "create",
+      "password": "$6$othersecretpassword",
+      "groups": [
+        "users",
+        "staff"
+      ],
+      "shell": "/bin/zsh",
+      "home": "/home/bob"
+    }
+  ],
+  "groups": [
+    {
+      "name": "staff",
+      "action": "create"
+    }
+  ]
+}
+----
+
+=== TOML
+[source, toml]
+----
+[[users]]
+name = "carol"
+action = "create"
+password = "$6$passwordhash"
+groups = ["users", "managers"]
+shell = "/bin/fish"
+home = "/home/carol"
+
+[[groups]]
+name = "managers"
+action = "create"
+----
+
+These examples demonstrate how to define users and groups using the Users and Groups blueprint in YAML, JSON, and TOML formats.
+
+For more information on managing users and groups in RWR, please refer to the link:blueprints/overview[Blueprints Overview] and the link:best-practices[Best Practices] sections of the documentation.

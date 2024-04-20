@@ -1,0 +1,105 @@
+The Services Blueprint in Rinse, Wash, Repeat (RWR) allows you to manage system services, including starting, stopping, enabling, and disabling services across different operating systems.
+
+== Blueprint Structure
+The Services Blueprint is defined in a YAML, JSON, or TOML file and consists of an array of service objects. Each service object represents a system service and its associated properties.
+
+[source, yaml]
+----
+services:
+  - name: nginx
+    action: start
+    elevated: true
+  - name: mysql
+    action: stop
+    elevated: true
+----
+
+== Service Object Properties
+Each service object in the Services Blueprint can have the following properties:
+
+[cols="1,1,3", options="header"]
+|===
+| Property | Required | Description
+| `name` | Yes | The name of the service
+| `action` | Yes | The action to perform on the service (start, stop, enable, disable, restart, reload, status, create, delete)
+| `elevated` | No | Whether the service requires elevated privileges (default: false)
+| `target` | No | The target file for the service (used with create and delete actions)
+| `content` | No | The content of the service file (used with the create action)
+| `source` | No | The source file for the service (used with the create action)
+| `file` | No | The file associated with the service (used with the delete action)
+|===
+
+== Supported Actions
+The Services Blueprint supports the following actions:
+
+- `start`: Start the service
+- `stop`: Stop the service
+- `enable`: Enable the service to start automatically on system boot
+- `disable`: Disable the service from starting automatically on system boot
+- `restart`: Restart the service
+- `reload`: Reload the service configuration
+- `status`: Check the status of the service
+- `create`: Create a new service file
+- `delete`: Delete an existing service file
+
+== Platform-Specific Considerations
+The Services Blueprint handles service management differently depending on the operating system:
+
+=== Linux (systemd)
+On Linux systems with systemd, the Services Blueprint uses the `systemctl` command to manage services. The `create` and `delete` actions manage service unit files in the appropriate systemd directories.
+
+=== macOS (launchd)
+On macOS, the Services Blueprint uses the `launchctl` command to manage services. The `create` and `delete` actions manage service plist files in the `/Library/LaunchDaemons` directory.
+
+=== Windows
+On Windows, the Services Blueprint uses the `sc` command to manage services. The `create` and `delete` actions manage service configuration and binaries.
+
+== Examples
+Here are a few examples of using the Services Blueprint in different formats:
+
+=== YAML
+[source, yaml]
+----
+services:
+  - name: nginx
+    action: start
+    elevated: true
+  - name: mysql
+    action: stop
+    elevated: true
+----
+
+=== JSON
+[source, json]
+----
+{
+  "services": [
+    {
+      "name": "nginx",
+      "action": "start",
+      "elevated": true
+    },
+    {
+      "name": "mysql",
+      "action": "stop",
+      "elevated": true
+    }
+  ]
+}
+----
+
+=== TOML
+[source, toml]
+----
+[[services]]
+name = "nginx"
+action = "start"
+elevated = true
+
+[[services]]
+name = "mysql"
+action = "stop"
+elevated = true
+----
+
+For more information on using the Services Blueprint in your RWR configuration, please refer to the link:blueprints/overview[Blueprints Overview] and the link:cli/commands[Commands and Flags] pages.

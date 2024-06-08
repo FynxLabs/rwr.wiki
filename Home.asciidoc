@@ -6,44 +6,42 @@ toc::[]
 RWR is a powerful and flexible configuration management tool designed for those who like to hop around and reinstall frequently, regardless of whether it's Linux, macOS, or Windows. It simplifies the process of setting up and maintaining your system by using blueprint-based configurations.
 
 == Quick Start Guide
-- link:quick-start[Quick Start Guide]: Get up and running with RWR quickly by following this concise guide.
+- link:Quick-Start[Quick Start Guide]: Get up and running with RWR quickly by following this concise guide.
 
 == How the CLI Works
-- link:cli/commands[Commands and Flags]: Learn about the available commands in the RWR CLI and their respective flags.
-- link:cli/config[Configuration File]: Understand how to configure RWR through the configuration file.
+- link:CLI/Command-&-Flags[Commands and Flags]: Learn about the available commands in the RWR CLI and their respective flags.
+- link:CLI/Configuration[Configuration File]: Understand how to configure RWR through the configuration file.
 
 == The Init File
-The link:init-file[Init File] is the main entry point for your blueprints and defines the order of execution. This section will cover its structure and functionality.
+The link:Init-File[Init File] is the main entry point for your blueprints and defines the order of execution. This section will cover its structure and functionality.
 
 == The Bootstrap Process
-The link:bootstrap[Bootstrap Process] is responsible for setting up the initial system configuration. Learn how it works and how to define the bootstrap file.
+The link:Bootstrap[Bootstrap Process] is responsible for setting up the initial system configuration. Learn how it works and how to define the bootstrap file.
 
 == Blueprints Overview
-Get a link:blueprints/overview[general overview of Blueprints] and how they are used to manage your system's configuration.
+Get a link:Blueprints/Blueprints-General[general overview of Blueprints] and how they are used to manage your system's configuration.
 
 == Blueprint Types
 RWR supports various blueprint types for managing different aspects of your system. Each blueprint type has its own page with detailed information:
 
-- link:blueprints/packages[Packages Blueprint]
-- link:blueprints/repositories[Repositories Blueprint]
-- link:blueprints/files[Files Blueprint]
-- link:blueprints/directories[Directories Blueprint]
-- link:blueprints/services[Services Blueprint]
-- link:blueprints/templates[Templates Blueprint]
-- link:blueprints/configuration[Configuration Blueprint]
-- link:blueprints/git[Git Blueprint]
-- link:blueprints/scripts[Scripts Blueprint]
-- link:blueprints/users[Users and Groups Blueprint]
+- link:Blueprints/Blueprints-Packages[Packages Blueprint]
+- link:Blueprints/Blueprints-Repositories[Repositories Blueprint]
+- link:Blueprints/Blueprints-Files[Files Blueprint]
+- link:Blueprints/Blueprints-Directories[Directories Blueprint]
+- link:Blueprints/Blueprints-Services[Services Blueprint]
+- link:Blueprints/Blueprints-Templates[Templates Blueprint]
+- link:Blueprints/Blueprints-Users-Groups[Users and Groups Blueprint]
+- link:Blueprints/Blueprints-Git[Git Blueprint]
+- link:Blueprints/Blueprints-Scripts[Scripts Blueprint]
 
 == Variables and Templating
-- link:variables-and-templating[Variables and Templating]: Learn how to use variables and templating in blueprints to make them more dynamic and reusable.
+- link:Variables[Variables and Templating]: Learn how to use variables and templating in blueprints to make them more dynamic and reusable.
 
 == Best Practices
-- link:best-practices[Best Practices]: Discover best practices and recommendations for organizing blueprints and managing configurations across different environments.
+- link:Best-Practices[Best Practices]: Discover best practices and recommendations for organizing blueprints and managing configurations.
 
 == Extending RWR
-- link:extending/new-processor[Adding a New Processor]
-- link:extending/new-package-manager[Adding a New Installable Package Manager]
+- link:Processors[Adding a New Processor]
 
 == Troubleshooting
 Check out the link:troubleshooting[Troubleshooting] section for common issues and solutions.

@@ -49,11 +49,43 @@ RWR uses Go's built-in link:https://golang.org/pkg/text/template/[`text/template
 
 RWR provides access to the following variables within templates:
 
-- `{{ .User }}`: The current user information (username, home directory, etc.)
-- `{{ .Flags }}`: The command-line flags passed to RWR.
+- `{{ .User.username }}`: The current user's username.
+- `{{ .User.firstName }}`: The current user's first name.
+- `{{ .User.lastName }}`: The current user's last name.
+- `{{ .User.fullName }}`: The current user's full name.
+- `{{ .User.groupName }}`: The current user's group name.
+- `{{ .User.home }}`: The current user's home directory.
+- `{{ .User.shell }}`: The current user's shell.
+- `{{ .Flags.debug }}`: A boolean indicating whether debug mode is enabled.
+- `{{ .Flags.logLevel }}`: The log level set for RWR.
+- `{{ .Flags.interactive }}`: A boolean indicating whether interactive mode is enabled.
+- `{{ .Flags.forceBootstrap }}`: A boolean indicating whether the bootstrap process should be forced.
+- `{{ .Flags.ghAPIToken }}`: The GitHub API token (if provided).
+- `{{ .Flags.sshKey }}`: The SSH key (if provided).
+- `{{ .Flags.skipVersionCheck }}`: A boolean indicating whether version checking should be skipped.
+- `{{ .Flags.initTemplatesEnabled }}`: A boolean indicating whether template processing is enabled for the init file.
 - `{{ .UserDefined }}`: User-defined variables from the `init.yaml` file.
 
 For more information on templating syntax and available functions, refer to the link:https://golang.org/pkg/text/template/[Go `text/template` documentation].
+
+== Using Custom Variables
+To use custom variables in your templates, you need to define them in the `init.yaml` file under the `variables.userDefined` section. For example:
+
+[source, yaml]
+----
+variables:
+  userDefined:
+    app_version: 1.2.3
+    database_url: postgres://user:pass@localhost:5432/mydb
+----
+
+Once defined, you can access these custom variables in your templates using the `{{ .UserDefined.VariableName }}` syntax. For example:
+
+[source, text]
+----
+# Version: {{ .UserDefined.app_version }}
+DATABASE_URL={{ .UserDefined.database_url }}
+----
 
 == Examples
 Here are a few examples of using the Templates blueprint:
@@ -78,14 +110,28 @@ templates:
   - name: bashrc
     action: create
     content: |
-      export PATH="{{ .User.Home }}/bin:$PATH"
+      export PATH="{{ .User.home }}/bin:$PATH"
       alias ll='ls -alF'
-    target: "{{ .User.Home }}/.bashrc"
+    target: "{{ .User.home }}/.bashrc"
+----
+
+.Example 3: Using a custom variable
+[source, yaml]
+----
+templates:
+  - name: app_config
+    action: create
+    content: |
+      APP_VERSION={{ .UserDefined.app_version }}
+      DATABASE_URL={{ .UserDefined.database_url }}
+    target: /opt/app/config.env
 ----
 
 In Example 1, the template file `nginx.conf.tmpl` is processed and the resulting content is saved to `/etc/nginx/nginx.conf` with the specified owner, group, and file mode.
 
-In Example 2, the inline template content is processed, and the resulting content is saved to the user's `.bashrc` file. The `{{ .User.Home }}` variable is used to dynamically set the target path based on the current user's home directory.
+In Example 2, the inline template content is processed, and the resulting content is saved to the user's `.bashrc` file. The `{{ .User.home }}` variable is used to dynamically set the target path based on the current user's home directory.
+
+In Example 3, the inline template content includes two custom variables (`app_version` and `database_url`) defined in the `init.yaml` file. The resulting content is saved to `/opt/app/config.env`.
 
 == Best Practices
 Here are some best practices to follow when using the Templates blueprint:

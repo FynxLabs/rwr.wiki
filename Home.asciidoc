@@ -19,20 +19,20 @@ The link:Init-File[Init File] is the main entry point for your blueprints and de
 The link:Bootstrap[Bootstrap Process] is responsible for setting up the initial system configuration. Learn how it works and how to define the bootstrap file.
 
 == Blueprints Overview
-Get a link:Blueprints/Blueprints-General[general overview of Blueprints] and how they are used to manage your system's configuration.
+Get a link:Blueprints-General[general overview of Blueprints] and how they are used to manage your system's configuration.
 
 == Blueprint Types
 RWR supports various blueprint types for managing different aspects of your system. Each blueprint type has its own page with detailed information:
 
-- link:Blueprints/Blueprints-Packages[Packages Blueprint]
-- link:Blueprints/Blueprints-Repositories[Repositories Blueprint]
-- link:Blueprints/Blueprints-Files[Files Blueprint]
-- link:Blueprints/Blueprints-Directories[Directories Blueprint]
-- link:Blueprints/Blueprints-Services[Services Blueprint]
-- link:Blueprints/Blueprints-Users-Groups[Users and Groups Blueprint]
-- link:Blueprints/Blueprints-Git[Git Blueprint]
-- link:Blueprints/Blueprints-Scripts[Scripts Blueprint]
-- link:Blueprints/Blueprints-SSH-Keys[SSH Keys Blueprint]
+- link:Blueprints-Packages[Packages Blueprint]
+- link:Blueprints-Repositories[Repositories Blueprint]
+- link:Blueprints-Files[Files Blueprint]
+- link:Blueprints-Directories[Directories Blueprint]
+- link:Blueprints-Services[Services Blueprint]
+- link:Blueprints-Users-Groups[Users and Groups Blueprint]
+- link:Blueprints-Git[Git Blueprint]
+- link:Blueprints-Scripts[Scripts Blueprint]
+- link:Blueprints-SSH-Keys[SSH Keys Blueprint]
 
 == Variables and Templating
 - link:Variables[Variables and Templating]: Learn how to use variables and templating in blueprints to make them more dynamic and reusable.

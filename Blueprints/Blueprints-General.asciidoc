@@ -8,7 +8,6 @@ RWR blueprints are organized into different types, each responsible for managing
 - link:blueprints/files[Files]: Manage files to be copied, moved, deleted, or created
 - link:blueprints/directories[Directories]: Manage directories to be created or deleted
 - link:blueprints/services[Services]: Manage system services to be started, stopped, or restarted
-- link:blueprints/templates[Templates]: Manage template files to be processed and rendered
 - link:blueprints/configuration[Configuration]: Manage configuration settings for your system
 - link:blueprints/git[Git]: Manage Git repositories to be cloned or updated
 - link:blueprints/scripts[Scripts]: Manage scripts to be executed
@@ -44,11 +43,10 @@ The order in which blueprints are processed is determined by the `blueprints.ord
 3. Files
 4. Directories
 5. Services
-6. Templates
-7. Configuration
-8. Git
-9. Scripts
-10. Users and Groups
+6. Configuration
+7. Git
+8. Scripts
+9. Users and Groups
 
 You can customize the processing order by specifying the desired order in the `blueprints.order` setting. For example:
 

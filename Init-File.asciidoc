@@ -20,7 +20,6 @@ The `blueprints` section defines the configuration settings for your blueprints.
 | `order` | The order of execution for the blueprints | No (default: alphabetical order)
 | `git` | Git repository settings for managing blueprints | No
 | `runOnlyListed` | Whether to run only the blueprints listed in the `order` field | No (default: false)
-| `templatesEnabled` | Whether to enable template processing for blueprints | No (default: false)
 |===
 
 === `packageManagers`
@@ -70,12 +69,10 @@ blueprints:
     - packages
     - repositories
     - files
-    - templates
   git:
     url: https://github.com/yourusername/rwr-blueprints.git
     branch: main
   runOnlyListed: true
-  templatesEnabled: true
 
 packageManagers:
   - name: brew
@@ -100,6 +97,5 @@ In this example, the Init file specifies the format and location of the blueprin
 - Use meaningful names for your variables
 - Store sensitive information (e.g., API keys) in environment variables or secure vaults
 - Use the `order` field to define the execution order of your blueprints explicitly
-- Enable `templatesEnabled` to leverage the power of variable substitution in your blueprints
 
 For more information on the specific blueprint types and their configuration options, please refer to the respective blueprint type documentation pages.

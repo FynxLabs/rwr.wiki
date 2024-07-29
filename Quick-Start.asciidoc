@@ -78,7 +78,7 @@ Next, you can:
 
 - Explore the link:blueprints/overview[Blueprints Overview] to learn more about the different blueprint types and their capabilities.
 - Customize your configuration by adding more blueprints and adjusting the `init.yaml` file.
-- Learn how to use link:variables-and-templating[Variables and Templating] to make your blueprints more dynamic and reusable.
+- Learn how to use link:variables[Variables] to make your blueprints more dynamic and reusable.
 - Discover link:best-practices[Best Practices] for organizing and managing your RWR configurations.
 
 If you encounter any issues or have questions, please refer to the link:troubleshooting[Troubleshooting] section or reach out to the RWR community for support.

@@ -29,10 +29,10 @@ RWR supports various blueprint types for managing different aspects of your syst
 - link:Blueprints/Blueprints-Files[Files Blueprint]
 - link:Blueprints/Blueprints-Directories[Directories Blueprint]
 - link:Blueprints/Blueprints-Services[Services Blueprint]
-- link:Blueprints/Blueprints-Templates[Templates Blueprint]
 - link:Blueprints/Blueprints-Users-Groups[Users and Groups Blueprint]
 - link:Blueprints/Blueprints-Git[Git Blueprint]
 - link:Blueprints/Blueprints-Scripts[Scripts Blueprint]
+- link:Blueprints/Blueprints-SSH-Keys[SSH Keys Blueprint]
 
 == Variables and Templating
 - link:Variables[Variables and Templating]: Learn how to use variables and templating in blueprints to make them more dynamic and reusable.

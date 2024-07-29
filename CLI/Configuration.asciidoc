@@ -22,7 +22,6 @@ The `rwr` section contains general settings for the RWR tool.
 | Option | Description
 | `configdir` | Specifies the directory where the configuration file is located
 | `skipVersionCheck` | Skips checking for the latest version of RWR when set to `true`
-| `initTemplatesEnabled` | Enables template processing for the init file when set to `true`
 |===
 
 === `repository` Section
@@ -64,7 +63,6 @@ Here's an example `config.yaml` file:
 rwr:
   configdir: /path/to/custom/config
   skipVersionCheck: false
-  initTemplatesEnabled: true
 
 repository:
   gh_api_token: your_github_api_token

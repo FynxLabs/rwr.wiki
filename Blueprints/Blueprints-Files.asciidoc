@@ -1,4 +1,4 @@
-The Files Blueprint in Rinse, Wash, Repeat (RWR) allows you to manage files on your system. You can copy, move, delete, create, and modify files using this blueprint type.
+The Files Blueprint in Rinse, Wash, Repeat (RWR) allows you to manage files on your system. You can copy, move, delete, create, and modify files using this blueprint type. Additionally, the Files Blueprint now includes the functionality of the former Templates Blueprint, allowing you to process and render template files.
 
 == Blueprint Structure
 The Files Blueprint has the following structure:
@@ -15,6 +15,18 @@ files:
     group: <group>
     mode: <mode>
     elevated: <elevated>
+
+templates:
+  - name: <template_name>
+    action: <action>
+    source: <source_path>
+    target: <target_path>
+    owner: <owner>
+    group: <group>
+    mode: <mode>
+    elevated: <elevated>
+    variables:
+      <variable_name>: <variable_value>
 ----
 
 == Blueprint Settings
@@ -23,21 +35,34 @@ The following settings are available for the Files Blueprint:
 [cols="1,1,3", options="header"]
 |===
 | Setting | Required | Description
-| `name` | Yes | The name of the file.
-| `action` | Yes | The action to perform on the file. Valid values are `copy`, `move`, `delete`, `create`, `chmod`, `chown`, and `chgrp`.
-| `source` | No | The source path of the file. Required for `copy` and `move` actions.
-| `target` | Yes | The target path of the file.
+| `name` | Yes | The name of the file or template.
+| `action` | Yes | The action to perform on the file or template. Valid values are `copy`, `move`, `delete`, `create`, `chmod`, `chown`, and `chgrp`.
+| `source` | No | The source path of the file or template. Required for `copy` and `move` actions.
+| `target` | Yes | The target path of the file or template.
 | `content` | No | The content of the file. Used for the `create` action.
-| `owner` | No | The owner of the file. Used for the `chown` action.
-| `group` | No | The group of the file. Used for the `chgrp` action.
+| `owner` | No | The owner of the file or template. Used for the `chown` action.
+| `group` | No | The group of the file or template. Used for the `chgrp` action.
 | `mode` | No | The file mode in octal notation. Used for the `chmod` action.
 | `elevated` | No | Whether to perform the action with elevated privileges. Defaults to `false`.
+| `variables` | No | A map of variables and their values to be used for template rendering. Only applicable to the `templates` section.
 |===
 
-== Examples
-Here are some examples of using the Files Blueprint in different formats:
+== File Processing
+The `files` section of the blueprint is used to manage regular files. The specified actions (`copy`, `move`, `delete`, `create`, `chmod`, `chown`, `chgrp`) are performed on the files without any additional processing.
 
-=== YAML
+== Template Processing
+The `templates` section of the blueprint is used to process and render template files. The specified actions are performed on the template files, and the `source` file is treated as a template and rendered with the provided variables.
+
+Template files use the Go template syntax and can include variables, conditionals, and loops. The `variables` setting allows you to define a map of variables and their corresponding values, which can be used within the template files.
+
+Note that the `variables` setting is only applicable to the `templates` section and will not be used for regular files defined in the `files` section.
+
+For more information on using variables and templating in RWR, please refer to the link:variables[Variables and Templating] documentation.
+
+== Examples
+Here are some examples of using the Files Blueprint for both regular files and templates in YAML, JSON, and TOML formats:
+
+=== Regular Files (YAML)
 [source, yaml]
 ----
 files:
@@ -45,22 +70,13 @@ files:
     action: copy
     source: /path/to/source/config.ini
     target: /path/to/destination/
-  - name: old_file.txt
-    action: delete
-    target: /path/to/old_file.txt
-  - name: new_file.txt
-    action: create
-    target: /path/to/new_file.txt
-    content: |
-      This is the content of the new file.
-      It can span multiple lines.
   - name: script.sh
     action: chmod
     target: /path/to/script.sh
     mode: 0755
 ----
 
-=== JSON
+=== Regular Files (JSON)
 [source, json]
 ----
 {
@@ -72,17 +88,6 @@ files:
       "target": "/path/to/destination/"
     },
     {
-      "name": "old_file.txt",
-      "action": "delete",
-      "target": "/path/to/old_file.txt"
-    },
-    {
-      "name": "new_file.txt",
-      "action": "create",
-      "target": "/path/to/new_file.txt",
-      "content": "This is the content of the new file.\nIt can span multiple lines."
-    },
-    {
       "name": "script.sh",
       "action": "chmod",
       "target": "/path/to/script.sh",
@@ -92,7 +97,7 @@ files:
 }
 ----
 
-=== TOML
+=== Regular Files (TOML)
 [source, toml]
 ----
 [[files]]
@@ -102,29 +107,72 @@ source = "/path/to/source/config.ini"
 target = "/path/to/destination/"
 
 [[files]]
-name = "old_file.txt"
-action = "delete"
-target = "/path/to/old_file.txt"
-
-[[files]]
-name = "new_file.txt"
-action = "create"
-target = "/path/to/new_file.txt"
-content = """
-This is the content of the new file.
-It can span multiple lines.
-"""
-
-[[files]]
 name = "script.sh"
 action = "chmod"
 target = "/path/to/script.sh"
 mode = 0o755
 ----
 
+=== Templates (YAML)
+[source, yaml]
+----
+templates:
+  - name: nginx.conf
+    action: create
+    source: /path/to/templates/nginx.conf.tmpl
+    target: /etc/nginx/nginx.conf
+    owner: root
+    group: root
+    mode: 0644
+    variables:
+      server_name: example.com
+      port: 80
+----
+
+=== Templates (JSON)
+[source, json]
+----
+{
+  "templates": [
+    {
+      "name": "nginx.conf",
+      "action": "create",
+      "source": "/path/to/templates/nginx.conf.tmpl",
+      "target": "/etc/nginx/nginx.conf",
+      "owner": "root",
+      "group": "root",
+      "mode": 755,
+      "variables": {
+        "server_name": "example.com",
+        "port": 80
+      }
+    }
+  ]
+}
+----
+
+=== Templates (TOML)
+[source, toml]
+----
+[[templates]]
+name = "nginx.conf"
+action = "create"
+source = "/path/to/templates/nginx.conf.tmpl"
+target = "/etc/nginx/nginx.conf"
+owner = "root"
+group = "root"
+mode = 0o644
+
+[templates.variables]
+server_name = "example.com"
+port = 80
+----
+
+In the template examples, the `nginx.conf.tmpl` file will be processed as a template, and the variables `server_name` and `port` will be replaced with their corresponding values during the rendering process.
+
 == Notes
 - The `chmod`, `chown`, and `chgrp` actions require elevated privileges to modify file permissions and ownership.
 - When using the `create` action, the target directory must exist. RWR will not automatically create missing directories.
-- File modes for the `chmod` action can be specified in octal notation (e.g., `0644`) or as a decimal value (e.g., `420`).
+- File modes for the `chmod` action can be specified in octal notation (e.g., `0644`) or as a decimal value (e.g., `755`).
 
 For more information on using the Files Blueprint in your RWR configuration, please refer to the link:blueprints/overview[Blueprints Overview] and the link:best-practices[Best Practices] guide.

@@ -9,7 +9,6 @@ The following flags are available for all commands:
 | `--debug`, `-d` | Enable debug mode for verbose output
 | `--log-level` | Set the log level (debug, info, warn, error)
 | `--init-file`, `-i` | Specify the path to the `init.yaml` file
-| `--init-templates-enabled`, `-t` | Enable template processing for the init file
 | `--gh-api-key` | Specify the GitHub API key for accessing private repositories
 | `--ssh-key` | Specify the SSH key (base64 encoded) for accessing private repositories
 | `--skip-version-check` | Skip checking for the latest version of RWR
@@ -57,9 +56,6 @@ Run the files processor.
 ==== `rwr run directories`
 Run the directories processor.
 
-==== `rwr run templates`
-Run the templates processor.
-
 ==== `rwr run configuration`
 Run the configuration processor.
 
@@ -67,6 +63,9 @@ Run the configuration processor.
 Run the Git repository processor.
 
 ==== `rwr run scripts`
+Run the scripts processor.
+
+==== `rwr run ssh_keys`
 Run the scripts processor.
 
 ==== `rwr run users`

@@ -7,7 +7,7 @@ Variables allow you to parameterize your blueprints and make them more flexible.
 2. Built-in variables
 
 === User-defined Variables
-User-defined variables are specified in the `init.yaml` file under the `variables` section. These variables can be referenced in your blueprints using the `{{ variable_name }}` syntax.
+User-defined variables are specified in the `init.yaml` file under the `variables` section. These variables can be referenced in your blueprints using the `{{ .UserDefined.variable_name }}` syntax.
 
 Example `init.yaml` file:
 
@@ -25,11 +25,11 @@ In your blueprint:
 ----
 packages:
   - name: myapp
-    version: {{ app_version }}
+    version: {{ .UserDefined.app_version }}
 
 services:
   - name: myapp
-    port: {{ server_port }}
+    port: {{ .UserDefined.server_port }}
 ----
 
 === Built-in Variables
@@ -40,10 +40,22 @@ RWR provides a set of built-in variables that can be used in your blueprints. Th
 | Variable | Description
 | `{{ rwr.os }}` | The operating system name (e.g., linux, macos, windows)
 | `{{ rwr.arch }}` | The system architecture (e.g., amd64, arm64)
-| `{{ rwr.user.name }}` | The current user's username
-| `{{ rwr.user.home }}` | The current user's home directory
-| `{{ rwr.config_dir }}` | The RWR configuration directory
+| `{{ .User.username }}` | The current user's username
+| `{{ .User.firstName }}` | The current user's First Name
+| `{{ .User.lastName }}` | The current user's Last Name
+| `{{ .User.fullName }}` | The current user's home directory
+| `{{ .User.groupName }}` | The current user's Group Name (Linux/macOS Only)
+| `{{ .User.home }}` | The current user's home directory
+| `{{ .User.shell }}` | The current user's shell (e.g.; bash, zsh)
+| `{{ .Flags.debug }}` | Current Debug Flag Setting
+| `{{ .Flags.logLevel }}` | Current Log Level Setting
+| `{{ .Flags.interactive }}` | Current Interactive Mode setting
+| `{{ .Flags.forceBootstrap }}` | Current Force Bootstrap setting
+| `{{ .Flags.ghAPIToken }}` | Current Github API Token
+| `{{ .Flags.sshKey }}` | Current Private SSH Key (base64 encoded)
+| `{{ .Flags.skipVersionCheck }}` | Current Skip Version setting
 |===
+
 
 == Templating
 RWR uses the Go template syntax for templating. You can use templating to conditionally include or exclude sections of your blueprints based on variable values or to generate dynamic content.
@@ -77,8 +89,8 @@ Example:
 packages:
   {{range .packages}}
   - name: {{.name}}
-    version: {{.version}}
-    action: {{.action}}
+    version: {{.UserDefined.version}}
+    action: {{.UserDefined.action}}
   {{end}}
 ----
 

@@ -1,4 +1,4 @@
-The Files Blueprint in Rinse, Wash, Repeat (RWR) allows you to manage files on your system. You can copy, move, delete, create, and modify files using this blueprint type. Additionally, the Files Blueprint now includes the functionality of the former Templates Blueprint, allowing you to process and render template files.
+The Files Blueprint in Rinse, Wash, Repeat (RWR) allows you to manage files on your system. You can copy, move, delete, create, and modify files using this blueprint type. Additionally, the Files Blueprint includes the functionality of the former Templates Blueprint, allowing you to process and render template files.
 
 == Blueprint Structure
 The Files Blueprint has the following structure:
@@ -8,7 +8,7 @@ The Files Blueprint has the following structure:
 files:
   - name: <file_name>
     action: <action>
-    source: <source_path>
+    source: <source_path_or_url>
     target: <target_path>
     content: <file_content>
     owner: <owner>
@@ -19,7 +19,7 @@ files:
 templates:
   - name: <template_name>
     action: <action>
-    source: <source_path>
+    source: <source_path_or_url>
     target: <target_path>
     owner: <owner>
     group: <group>
@@ -37,8 +37,8 @@ The following settings are available for the Files Blueprint:
 | Setting | Required | Description
 | `name` | Yes | The name of the file or template.
 | `action` | Yes | The action to perform on the file or template. Valid values are `copy`, `move`, `delete`, `create`, `chmod`, `chown`, and `chgrp`.
-| `source` | No | The source path of the file or template. Required for `copy` and `move` actions.
-| `target` | Yes | The target path of the file or template.
+| `source` | No | The source path or URL of the file or template. Required for `copy` and `move` actions. Can be a local path or a URL.
+| `target` | Yes | The target path of the file or template. If it doesn't end with a '/', it's considered a rename operation.
 | `content` | No | The content of the file. Used for the `create` action.
 | `owner` | No | The owner of the file or template. Used for the `chown` action.
 | `group` | No | The group of the file or template. Used for the `chgrp` action.
@@ -50,6 +50,12 @@ The following settings are available for the Files Blueprint:
 == File Processing
 The `files` section of the blueprint is used to manage regular files. The specified actions (`copy`, `move`, `delete`, `create`, `chmod`, `chown`, `chgrp`) are performed on the files without any additional processing.
 
+=== URL Sources
+RWR now supports URL sources for files. If the `source` field is a URL, RWR will download the file from the specified URL before performing the requested action.
+
+=== Intelligent Renaming
+When the `target` doesn't end with a '/', RWR considers it a rename operation. Additionally, RWR implements intelligent renaming by attempting to find a file with a similar name (case-insensitive) if the exact name isn't found in the source directory.
+
 == Template Processing
 The `templates` section of the blueprint is used to process and render template files. The specified actions are performed on the template files, and the `source` file is treated as a template and rendered with the provided variables.
 
@@ -60,7 +66,7 @@ Note that the `variables` setting is only applicable to the `templates` section 
 For more information on using variables and templating in RWR, please refer to the link:variables[Variables and Templating] documentation.
 
 == Examples
-Here are some examples of using the Files Blueprint for both regular files and templates in YAML, JSON, and TOML formats:
+Here are some examples of using the Files Blueprint for both regular files and templates in YAML format:
 
 === Regular Files (YAML)
 [source, yaml]
@@ -74,43 +80,15 @@ files:
     action: chmod
     target: /path/to/script.sh
     mode: 0755
-----
-
-=== Regular Files (JSON)
-[source, json]
-----
-{
-  "files": [
-    {
-      "name": "config.ini",
-      "action": "copy",
-      "source": "/path/to/source/config.ini",
-      "target": "/path/to/destination/"
-    },
-    {
-      "name": "script.sh",
-      "action": "chmod",
-      "target": "/path/to/script.sh",
-      "mode": 493
-    }
-  ]
-}
-----
-
-=== Regular Files (TOML)
-[source, toml]
-----
-[[files]]
-name = "config.ini"
-action = "copy"
-source = "/path/to/source/config.ini"
-target = "/path/to/destination/"
-
-[[files]]
-name = "script.sh"
-action = "chmod"
-target = "/path/to/script.sh"
-mode = 0o755
+  - name: remote-file.txt
+    action: copy
+    source: https://example.com/files/remote-file.txt
+    target: /path/to/local/remote-file.txt
+  - name: Alacritty-Desktop.svg
+    action: copy
+    source: ./src/desktop/
+    target: /usr/share/pixmaps/alacritty.svg
+    elevated: true
 ----
 
 === Templates (YAML)
@@ -129,50 +107,13 @@ templates:
       port: 80
 ----
 
-=== Templates (JSON)
-[source, json]
-----
-{
-  "templates": [
-    {
-      "name": "nginx.conf",
-      "action": "create",
-      "source": "/path/to/templates/nginx.conf.tmpl",
-      "target": "/etc/nginx/nginx.conf",
-      "owner": "root",
-      "group": "root",
-      "mode": 755,
-      "variables": {
-        "server_name": "example.com",
-        "port": 80
-      }
-    }
-  ]
-}
-----
-
-=== Templates (TOML)
-[source, toml]
-----
-[[templates]]
-name = "nginx.conf"
-action = "create"
-source = "/path/to/templates/nginx.conf.tmpl"
-target = "/etc/nginx/nginx.conf"
-owner = "root"
-group = "root"
-mode = 0o644
-
-[templates.variables]
-server_name = "example.com"
-port = 80
-----
-
-In the template examples, the `nginx.conf.tmpl` file will be processed as a template, and the variables `server_name` and `port` will be replaced with their corresponding values during the rendering process.
+In the template example, the `nginx.conf.tmpl` file will be processed as a template, and the variables `server_name` and `port` will be replaced with their corresponding values during the rendering process.
 
 == Notes
 - The `chmod`, `chown`, and `chgrp` actions require elevated privileges to modify file permissions and ownership.
 - When using the `create` action, the target directory must exist. RWR will not automatically create missing directories.
 - File modes for the `chmod` action can be specified in octal notation (e.g., `0644`) or as a decimal value (e.g., `755`).
+- When using URL sources, RWR will download the file to a temporary location before performing the requested action.
+- Intelligent renaming allows for more flexible file management, especially when dealing with files that might have slight variations in naming across different systems.
 
 For more information on using the Files Blueprint in your RWR configuration, please refer to the link:blueprints/overview[Blueprints Overview] and the link:best-practices[Best Practices] guide.

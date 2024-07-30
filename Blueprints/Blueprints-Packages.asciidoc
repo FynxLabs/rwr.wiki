@@ -1,4 +1,4 @@
-The Packages Blueprint allows you to manage packages on your system using RWR. You can specify packages to be installed or removed using various package managers.
+The Packages Blueprint allows you to manage packages on your system using RWR. You can specify packages to be installed or removed using various package managers, and now you can also provide additional arguments for package installation.
 
 == Blueprint Structure
 The Packages Blueprint has the following structure:
@@ -10,6 +10,7 @@ packages:
     action: install
     package_manager: apt
     elevated: true
+    args: ["--no-install-recommends"]
   - name: package2
     action: remove
     package_manager: brew
@@ -19,6 +20,7 @@ packages:
     action: install
     package_manager: chocolatey
     elevated: false
+    args: ["--params", "'/NoDesktopShortcut'"]
 ----
 
 == Blueprint Settings
@@ -32,6 +34,7 @@ The Packages Blueprint supports the following settings:
 | `action` | Yes | The action to perform on the package(s) (`install` or `remove`)
 | `package_manager` | No | The package manager to use (e.g., `apt`, `brew`, `chocolatey`)
 | `elevated` | No | Whether to run the package manager with elevated privileges (default: `false`)
+| `args` | No | Additional arguments to pass to the package manager (as a list of strings)
 |===
 
 Note that you must provide either `name` or `names` for each package entry. If both are provided, `names` will take precedence.
@@ -64,11 +67,14 @@ packages:
     action: install
     package_manager: apt
     elevated: true
+    args: ["--no-install-recommends"]
   - names:
-      - curl
-      - wget
+      - visual-studio-code
+      - google-chrome
+      - brave-browser
     action: install
     package_manager: brew
+    args: ["--cask"]
 ----
 
 === JSON
@@ -80,15 +86,18 @@ packages:
       "name": "git",
       "action": "install",
       "package_manager": "apt",
-      "elevated": true
+      "elevated": true,
+      "args": ["--no-install-recommends"]
     },
     {
       "names": [
-        "curl",
-        "wget"
+        "visual-studio-code",
+        "google-chrome",
+        "brave-browser"
       ],
       "action": "install",
-      "package_manager": "brew"
+      "package_manager": "brew",
+      "args": ["--cask"]
     }
   ]
 }
@@ -102,18 +111,21 @@ name = "git"
 action = "install"
 package_manager = "apt"
 elevated = true
+args = ["--no-install-recommends"]
 
 [[packages]]
-names = ["curl", "wget"]
+names = ["visual-studio-code", "google-chrome", "brave-browser"]
 action = "install"
 package_manager = "brew"
+args = ["--cask"]
 ----
 
-These examples demonstrate how to specify packages to be installed using different package managers and formats.
+These examples demonstrate how to specify packages to be installed using different package managers and formats, including additional arguments for package installation.
 
 == Additional Notes
 - If a package is already installed, RWR will skip the installation process for that package.
 - When removing packages, RWR will ignore any packages that are not currently installed.
 - If a package manager is not available on the system, RWR will skip the package management process and log a warning.
+- The `args` field allows you to pass additional arguments to the package manager. This is particularly useful for package managers like Homebrew (with `--cask`), Chocolatey (with installation parameters), or apt (with `--no-install-recommends`).
 
 For more information on using the Packages Blueprint in your RWR configuration, please refer to the link:blueprints/overview[Blueprints Overview] and the link:cli/commands[Commands and Flags] pages.

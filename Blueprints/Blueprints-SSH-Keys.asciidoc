@@ -1,4 +1,4 @@
-The SSH Keys blueprint in Rinse, Wash, Repeat (RWR) allows you to generate and manage SSH keys as part of your system configuration. You can create SSH keys, specify their properties, and optionally copy the public keys to your GitHub account.
+The SSH Keys blueprint in Rinse, Wash, Repeat (RWR) allows you to generate and manage SSH keys as part of your system configuration. You can create SSH keys, specify their properties, optionally copy the public keys to your GitHub account, and set a key as the default RWR SSH key.
 
 == Blueprint Structure
 The SSH Keys blueprint has the following structure:
@@ -13,6 +13,7 @@ ssh_keys:
     no_passphrase: true
     copy_to_github: true
     github_title: My SSH Key
+    set_as_rwr_ssh_key: false
 ----
 
 == Blueprint Settings
@@ -28,6 +29,7 @@ The following settings are available for each SSH key in the SSH Keys blueprint:
 | `no_passphrase` | No | Set to `true` to generate the SSH key without a passphrase. Default is `false`
 | `copy_to_github` | No | Set to `true` to copy the public key to your GitHub account. Default is `false`
 | `github_title` | No | The title to use for the SSH key when copying it to GitHub
+| `set_as_rwr_ssh_key` | No | Set to `true` to use this key as the default RWR SSH key. Default is `false`
 |===
 
 == Generating SSH Keys
@@ -42,6 +44,11 @@ You can set the GitHub API token using the `--gh-api-key` flag when running RWR 
 
 If `github_title` is provided, it will be used as the title for the SSH key on GitHub. If not specified, the hostname of the machine will be used as the title.
 
+== Setting the RWR SSH Key
+If `set_as_rwr_ssh_key` is set to `true`, RWR will set this key as the default SSH key for RWR operations. This key will be used for private git clones and other SSH-based operations within RWR. The private key will be base64 encoded and stored in the RWR configuration file.
+
+NOTE: Only one key should be set as the RWR SSH key. If multiple keys are set, the last one processed will be used.
+
 == Example
 Here's an example of using the SSH Keys blueprint in YAML format:
 
@@ -55,14 +62,16 @@ ssh_keys:
     no_passphrase: true
     copy_to_github: true
     github_title: My SSH Key
+    set_as_rwr_ssh_key: true
 
   - name: id_ed25519
     type: ed25519
     path: ~/.ssh
     comment: john@example.com
     no_passphrase: false
+    copy_to_github: false
 ----
 
-In this example, two SSH keys are defined: `id_rsa` and `id_ed25519`. The `id_rsa` key is generated without a passphrase and copied to GitHub with the title "My SSH Key". The `id_ed25519` key is generated with a passphrase and not copied to GitHub.
+In this example, two SSH keys are defined: `id_rsa` and `id_ed25519`. The `id_rsa` key is generated without a passphrase, copied to GitHub with the title "My SSH Key", and set as the default RWR SSH key. The `id_ed25519` key is generated with a passphrase and not copied to GitHub or set as the RWR SSH key.
 
 For more information on using the SSH Keys blueprint in your RWR configuration, please refer to the link:blueprints/overview[Blueprints Overview] and the link:best-practices[Best Practices] sections of the documentation.

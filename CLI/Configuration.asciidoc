@@ -93,3 +93,17 @@ This command will prompt you for the necessary settings and generate the `config
 
 == Precedence
 The settings in the `config.yaml` file have precedence over the default values used by RWR. However, command-line flags, when provided, will override the corresponding settings in the configuration file.
+
+== Environment Variables
+RWR also supports setting configuration options through environment variables. Environment variables take precedence over the `config.yaml` file but are overridden by command-line flags. To set an option using an environment variable, use the prefix `RWR_` followed by the uppercase version of the option name, with dots replaced by underscores.
+
+For example:
+
+- `RWR_LOG_LEVEL=debug` sets the log level to debug
+- `RWR_REPOSITORY_GH_API_TOKEN=your_token` sets the GitHub API token
+
+== Notes
+- The `ssh_private_key` in the `repository` section is used as the default SSH key for RWR operations, including private git clones. This key is set when an SSH key is generated with the `set_as_rwr_ssh_key: true` option in the SSH Keys blueprint.
+- When using URL sources for files or init files, RWR will download the file from the specified URL before processing it.
+
+For more information on using the configuration file and its options, please refer to the link:cli/commands[Commands and Flags] and link:best-practices[Best Practices] guides.

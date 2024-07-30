@@ -1,4 +1,5 @@
 == Start Here
+* link:Home[Home]
 * link:Quick-Start[Quick Start]
 * link:Blueprints-General[What are Blueprints?]
 * link:Init-File[Init File - The Entrypoint]

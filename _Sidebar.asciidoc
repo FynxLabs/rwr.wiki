@@ -13,7 +13,7 @@
 ***
 
 == Blueprints
-* link: Best-Practices[Blueprint Best Practices]
+* link:Best-Practices[Blueprint Best Practices]
 * Blueprint Types
 ** link:Blueprints-Packages[Packages Blueprint]
 ** link:Blueprints-Repositories[Repositories Blueprint]

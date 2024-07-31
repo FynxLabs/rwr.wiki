@@ -6,11 +6,11 @@ toc::[]
 RWR is a powerful and flexible configuration management tool designed for those who like to hop around and reinstall frequently, regardless of whether it's Linux, macOS, or Windows. It simplifies the process of setting up and maintaining your system by using blueprint-based configurations.
 
 == Quick Start Guide
-- link:Quick-Start[Quick Start Guide]: Get up and running with RWR quickly by following this concise guide.
+* link:Quick-Start[Quick Start Guide]: Get up and running with RWR quickly by following this concise guide.
 
 == How the CLI Works
-- link:CLI/Command-&-Flags[Commands and Flags]: Learn about the available commands in the RWR CLI and their respective flags.
-- link:CLI/Configuration[Configuration File]: Understand how to configure RWR through the configuration file.
+* link:CLI/Command-&-Flags[Commands and Flags]: Learn about the available commands in the RWR CLI and their respective flags.
+* link:CLI/Configuration[Configuration File]: Understand how to configure RWR through the configuration file.
 
 == The Init File
 The link:Init-File[Init File] is the main entry point for your blueprints and defines the order of execution. This section will cover its structure and functionality.
@@ -24,29 +24,30 @@ Get a link:Blueprints-General[general overview of Blueprints] and how they are u
 == Blueprint Types
 RWR supports various blueprint types for managing different aspects of your system. Each blueprint type has its own page with detailed information:
 
-- link:Blueprints-Packages[Packages Blueprint]
-- link:Blueprints-Repositories[Repositories Blueprint]
-- link:Blueprints-Files[Files Blueprint]
-- link:Blueprints-Directories[Directories Blueprint]
-- link:Blueprints-Services[Services Blueprint]
-- link:Blueprints-Users-Groups[Users and Groups Blueprint]
-- link:Blueprints-Git[Git Blueprint]
-- link:Blueprints-Scripts[Scripts Blueprint]
-- link:Blueprints-SSH-Keys[SSH Keys Blueprint]
+* link:Blueprints-Packages[Packages Blueprint]
+* link:Blueprints-Repositories[Repositories Blueprint]
+* link:Blueprints-Files[Files Blueprint]
+* link:Blueprints-Directories[Directories Blueprint]
+* link:Blueprints-Services[Services Blueprint]
+* link:Blueprints-Users-Groups[Users and Groups Blueprint]
+* link:Blueprints-Git[Git Blueprint]
+* link:Blueprints-Scripts[Scripts Blueprint]
+* link:Blueprints-SSH-Keys[SSH Keys Blueprint]
+* link:Blueprints-Fonts[Fonts Blueprint]
 
 == Variables and Templating
-- link:Variables[Variables and Templating]: Learn how to use variables and templating in blueprints to make them more dynamic and reusable.
+* link:Variables[Variables and Templating]: Learn how to use variables and templating in blueprints to make them more dynamic and reusable.
 
 == Best Practices
-- link:Best-Practices[Best Practices]: Discover best practices and recommendations for organizing blueprints and managing configurations.
+* link:Best-Practices[Best Practices]: Discover best practices and recommendations for organizing blueprints and managing configurations.
 
 == Extending RWR
-- link:Processors[Adding a New Processor]
+* link:Processors[Adding a New Processor]
 
 == Troubleshooting
 Check out the link:troubleshooting[Troubleshooting] section for common issues and solutions.
 
 == Additional Resources
-- link:resources/faq[Frequently Asked Questions (FAQ)]
-- link:resources/known-issues[Known Issues]
-- link:resources/glossary[Glossary]
+* link:resources/faq[Frequently Asked Questions (FAQ)]
+* link:resources/known-issues[Known Issues]
+* link:resources/glossary[Glossary]

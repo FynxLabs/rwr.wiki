@@ -21,7 +21,7 @@
 ** link:Blueprints-Files[Files Blueprint]
 ** link:Blueprints-Directories[Directories Blueprint]
 ** link:Blueprints-Services[Services Blueprint]
-** link:Blueprints-Users-Groups[Users and Groups Blueprint]
+** link:Blueprints-Users-&-Groups[Users and Groups Blueprint]
 ** link:Blueprints-Git[Git Blueprint]
 ** link:Blueprints-Scripts[Scripts Blueprint]
 ** link:Blueprints-SSH-Keys[SSH Keys Blueprint]

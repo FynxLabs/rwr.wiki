@@ -127,6 +127,110 @@ This flag will ensure that the Bootstrap Process is executed even if it has been
 - The `ssh_keys` section has been added to generate and manage SSH keys during the bootstrap process.
 - The `set_as_rwr_ssh_key` option allows setting a generated key as the default RWR SSH key for operations.
 
+=== Package Manager Installation
+The Bootstrap Process includes the ability to install and configure various package managers. This is particularly useful for setting up a consistent environment across different systems. Supported package managers include:
+
+==== Homebrew (brew)
+For macOS and Linux.
+
+==== Nix (nix)
+For macOS and Linux.
+
+==== Chocolatey (chocolatey)
+For Windows.
+
+==== Scoop (scoop)
+For Windows.
+
+==== AUR Helpers
+For Arch Linux:
+- Yay (yay)
+- Paru (paru)
+- Trizen (trizen)
+- Yaourt (yaourt)
+- Pamac (pamac)
+- Aura (aura)
+
+==== Node.js Package Managers
+- npm (npm)
+- pnpm (pnpm)
+- Yarn (yarn)
+
+==== Pip (pip)
+Python package manager.
+
+==== RubyGems (gem)
+Ruby package manager.
+
+==== Cargo (cargo)
+Rust package manager.
+
+==== GNOME Extensions CLI (gnome-extensions)
+For managing GNOME extensions.
+
+Example configurations for package manager installation:
+
+[source, yaml]
+----
+package_managers:
+  - name: brew
+    action: install
+  - name: nix
+    action: install
+  - name: cargo
+    action: install
+    as_user: johndoe
+  - name: gnome-extensions
+    action: install
+----
+
+[source, json]
+----
+{
+  "package_managers": [
+    {
+      "name": "brew",
+      "action": "install"
+    },
+    {
+      "name": "nix",
+      "action": "install"
+    },
+    {
+      "name": "cargo",
+      "action": "install",
+      "as_user": "johndoe"
+    },
+    {
+      "name": "gnome-extensions",
+      "action": "install"
+    }
+  ]
+}
+----
+
+[source, toml]
+----
+[[package_managers]]
+name = "brew"
+action = "install"
+
+[[package_managers]]
+name = "nix"
+action = "install"
+
+[[package_managers]]
+name = "cargo"
+action = "install"
+as_user = "johndoe"
+
+[[package_managers]]
+name = "gnome-extensions"
+action = "install"
+----
+
+These configurations can be included in your bootstrap file to ensure that the necessary package managers are installed during the initial setup process.
+
 == Best Practices
 When defining your bootstrap file, consider the following best practices:
 

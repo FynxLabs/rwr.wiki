@@ -12,8 +12,6 @@ configurations:
     action: string
     elevated: boolean
     run_once: boolean
-    options:
-      tool_specific_options: {}
 ----
 
 == Blueprint Settings
@@ -28,7 +26,6 @@ The following settings are available for the Configuration Blueprint:
 | `action` | Yes | The action to perform (e.g., "set", "load")
 | `elevated` | No | Whether to run the configuration with elevated privileges (default: false)
 | `run_once` | No | Whether to run the configuration only once (default: false)
-| `options` | Yes | Tool-specific options (see below for details)
 |===
 
 == Supported Configuration Tools
@@ -53,9 +50,7 @@ configurations:
     action: load
     elevated: true
     run_once: true
-    options:
-      dconf:
-        file: /path/to/dconf/settings.ini
+    file: /path/to/dconf/settings.ini
 ----
 
 === gsettings (Linux)
@@ -79,11 +74,9 @@ configurations:
   - name: Set GNOME theme
     tool: gsettings
     action: set
-    options:
-      gsettings:
-        schema: org.gnome.desktop.interface
-        key: gtk-theme
-        value: "'Adwaita-dark'"
+    schema: org.gnome.desktop.interface
+    key: gtk-theme
+    value: "'Adwaita-dark'"
 ----
 
 === macos_defaults (macOS)
@@ -107,12 +100,10 @@ configurations:
   - name: Set dock orientation
     tool: macos_defaults
     action: set
-    options:
-      macos_defaults:
-        domain: com.apple.dock
-        key: orientation
-        kind: string
-        value: right
+    domain: com.apple.dock
+    key: orientation
+    kind: string
+    value: right
 ----
 
 === windows_registry (Windows)
@@ -137,12 +128,10 @@ configurations:
     tool: windows_registry
     action: set
     elevated: true
-    options:
-      windows_registry:
-        path: SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System
-        key: EnableLUA
-        type: dword
-        value: 0
+    path: SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System
+    key: EnableLUA
+    type: dword
+    value: 0
 ----
 
 == Notes

@@ -26,6 +26,7 @@ RWR supports various blueprint types for managing different aspects of your syst
 
 * link:Blueprints-Packages[Packages Blueprint]
 * link:Blueprints-Repositories[Repositories Blueprint]
+* link:Blueprints-Configuration[Configuration Blueprint]
 * link:Blueprints-Files[Files Blueprint]
 * link:Blueprints-Directories[Directories Blueprint]
 * link:Blueprints-Services[Services Blueprint]

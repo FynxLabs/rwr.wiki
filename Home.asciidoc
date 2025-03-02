@@ -30,7 +30,7 @@ RWR supports various blueprint types for managing different aspects of your syst
 * link:Blueprints-Files[Files Blueprint]
 * link:Blueprints-Directories[Directories Blueprint]
 * link:Blueprints-Services[Services Blueprint]
-* link:Blueprints-Users-Groups[Users and Groups Blueprint]
+* link:Blueprints-Users-&-Groups[Users and Groups Blueprint]
 * link:Blueprints-Git[Git Blueprint]
 * link:Blueprints-Scripts[Scripts Blueprint]
 * link:Blueprints-SSH-Keys[SSH Keys Blueprint]
@@ -43,12 +43,12 @@ RWR supports various blueprint types for managing different aspects of your syst
 * link:Best-Practices[Best Practices]: Discover best practices and recommendations for organizing blueprints and managing configurations.
 
 == Extending RWR
-* link:Processors[Adding a New Processor]
+* Coming Soon: Adding a New Processor
 
 == Troubleshooting
-Check out the link:troubleshooting[Troubleshooting] section for common issues and solutions.
+* Coming Soon: Troubleshooting section for common issues and solutions.
 
 == Additional Resources
-* link:resources/faq[Frequently Asked Questions (FAQ)]
-* link:resources/known-issues[Known Issues]
-* link:resources/glossary[Glossary]
+* Coming Soon: Frequently Asked Questions (FAQ)
+* Coming Soon: Known Issues
+* Coming Soon: Glossary

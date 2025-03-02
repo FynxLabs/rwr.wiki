@@ -8,8 +8,8 @@
 ***
 
 == RWR - Command Line
-* link:Quick-Start[CLI & Flags]
-* link:Quick-Start[Config File]
+* link:CLI/Command-&-Flags[CLI & Flags]
+* link:CLI/Configuration[Config File]
 
 ***
 

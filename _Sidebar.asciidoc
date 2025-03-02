@@ -1,15 +1,16 @@
 == Start Here
 * link:Home[Home]
 * link:Quick-Start[Quick Start]
-* link:Blueprints-General[What are Blueprints?]
 * link:Init-File[Init File - The Entrypoint]
 * link:Bootstrap[Bootstrap - System Prerequisites]
+* link:Providers[What are Providers?]
+* link:Blueprints-General[What are Blueprints?]
 
 ***
 
 == RWR - Command Line
-* link:CLI/Command-&-Flags[CLI & Flags]
-* link:CLI/Configuration[Config File]
+* link:Command-&-Flags[CLI & Flags]
+* link:Configuration[Config File]
 
 ***
 

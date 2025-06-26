@@ -11,6 +11,7 @@
 == RWR - Command Line
 * link:Command-&-Flags[CLI & Flags]
 * link:Configuration[Config File]
+* link:CLI/Validate[Validate Command]
 
 ***
 
@@ -36,6 +37,7 @@
 
 ***
 
-== Processors
+== Extending RWR
+* link:Providers[Package Manager Providers]
 * Coming Soon
-** How to add a new Processor/Blueprint Type
+** How to add new Processor Types

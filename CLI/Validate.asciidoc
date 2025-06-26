@@ -1,0 +1,260 @@
+= Validate Command
+:toc: macro
+:toc-title: Table of Contents
+:toclevels: 3
+
+The `validate` command in RWR helps you verify your blueprints and provider configurations before running them. This ensures that your configurations are correct and will work as expected when deployed.
+
+toc::[]
+
+== Overview
+
+The validate command performs comprehensive checks on your RWR blueprints and provider configurations to identify potential issues before you attempt to run them. This can save time and prevent errors during deployment.
+
+[source,bash]
+----
+rwr validate [flags]
+----
+
+The validation process includes:
+
+* Checking blueprint structure and content
+* Validating provider configurations
+* Verifying cross-references between blueprints and providers
+* Ensuring system compatibility
+
+[mermaid]
+....
+graph TD
+    A[Validate Command] --> B[Blueprint Validation]
+    A --> C[Provider Validation]
+    A --> D[Cross-Reference Validation]
+    A --> E[System Compatibility]
+
+    B --> B1[Structure]
+    B --> B2[Content]
+
+    C --> C1[Structure]
+    C --> C2[Commands]
+
+    D --> D1[Package Managers]
+    D --> D2[Dependencies]
+
+    E --> E1[OS/Distribution]
+    E --> E2[Binary Detection]
+....
+
+== Command Flags
+
+[cols="1,3", options="header"]
+|===
+| Flag | Description
+| `--blueprints` | Validate only blueprint files
+| `--providers` | Validate only provider configurations
+| `--all` | Validate everything (default)
+| `--path string` | Path to validate (default current directory)
+| `--verbose` | Show detailed validation information
+|===
+
+== Validation Process
+
+=== Blueprint Validation
+
+Blueprint validation checks your blueprint files for structural and content issues.
+
+[mermaid]
+....
+graph TD
+    A[Blueprint Validation] --> B[Structure Validation]
+    A --> C[Content Validation]
+    A --> D[Cross-Reference Validation]
+
+    B --> B1[Required Fields]
+    B --> B2[Type Checking]
+
+    C --> C1[Path Validation]
+    C --> C2[Permission Checks]
+    C --> C3[Command Validation]
+
+    D --> D1[Package Manager References]
+    D --> D2[File Dependencies]
+    D --> D3[Service Dependencies]
+....
+
+The blueprint validation process includes:
+
+* *Structure Validation*: Ensures all required fields are present and field types match specifications
+* *Content Validation*: Checks that file paths exist or can be created, permissions are valid, and commands are executable
+* *Cross-Reference Validation*: Verifies that referenced package managers, files, and services exist
+
+=== Provider Validation
+
+Provider validation checks your provider configuration files for structural and compatibility issues.
+
+[mermaid]
+....
+graph TD
+    A[Provider Validation] --> B[Structure Validation]
+    A --> C[Command Validation]
+    A --> D[System Compatibility]
+
+    B --> B1[Required Fields]
+    B --> B2[Type Checking]
+
+    C --> C1[Command Syntax]
+    C --> C2[Template Variables]
+
+    D --> D1[Binary Detection]
+    D --> D2[Distribution Check]
+    D --> D3[File Paths]
+....
+
+The provider validation process includes:
+
+* *Structure Validation*: Ensures all required sections exist and field types match specifications
+* *Command Validation*: Checks command syntax and template variable usage
+* *System Compatibility*: Verifies that the provider supports the current OS/distribution and required binaries exist
+
+=== Cross-Reference Validation
+
+Cross-reference validation ensures that all references between blueprints and providers are valid.
+
+[mermaid]
+....
+graph TD
+    A[Cross References] --> B[Package Managers]
+    A --> C[Dependencies]
+    A --> D[File Paths]
+
+    B --> B1[Provider Exists]
+    B --> B2[Command Support]
+
+    C --> C1[Circular Deps]
+    C --> C2[Missing Deps]
+
+    D --> D1[Path Exists]
+    D --> D2[Permissions]
+....
+
+The cross-reference validation process includes:
+
+* *Package Manager References*: Verifies that each referenced package manager has a valid provider
+* *Dependency Validation*: Checks for circular dependencies and ensures all dependencies exist
+* *Path Validation*: Verifies that file paths exist or can be created and have appropriate permissions
+
+== Error Reporting
+
+The validate command provides detailed error reports to help you identify and fix issues in your configurations.
+
+[mermaid]
+....
+graph TD
+    A[Error Report] --> B[Validation Errors]
+    A --> C[Warning Messages]
+    A --> D[Suggestions]
+
+    B --> B1[Type Errors]
+    B --> B2[Reference Errors]
+    B --> B3[Path Errors]
+
+    C --> C1[Best Practices]
+    C --> C2[Performance]
+
+    D --> D1[Quick Fixes]
+    D --> D2[Examples]
+....
+
+Error reports include:
+
+* *Error Messages*: Detailed descriptions of validation errors
+* *Warning Messages*: Potential issues that might not cause failures but could be improved
+* *Suggestions*: Recommended fixes for identified issues
+* *File and Line References*: Exact locations of issues in your configuration files
+
+== Examples
+
+=== Validating All Configurations
+
+To validate all blueprints and provider configurations in the current directory:
+
+[source,bash]
+----
+rwr validate
+----
+
+=== Validating Only Blueprints
+
+To validate only blueprint files:
+
+[source,bash]
+----
+rwr validate --blueprints
+----
+
+=== Validating Only Providers
+
+To validate only provider configurations:
+
+[source,bash]
+----
+rwr validate --providers
+----
+
+=== Validating a Specific Path
+
+To validate configurations in a specific directory:
+
+[source,bash]
+----
+rwr validate --path /path/to/configs
+----
+
+=== Verbose Output
+
+To get detailed validation information:
+
+[source,bash]
+----
+rwr validate --verbose
+----
+
+== Common Validation Errors
+
+=== Blueprint Errors
+
+[cols="1,3", options="header"]
+|===
+| Error | Description
+| Missing required field | A required field is missing in a blueprint
+| Invalid field type | A field has an incorrect type
+| Invalid package manager reference | A referenced package manager does not exist
+| Invalid file path | A file path does not exist or cannot be created
+| Invalid permission | A permission value is invalid
+|===
+
+=== Provider Errors
+
+[cols="1,3", options="header"]
+|===
+| Error | Description
+| Missing required section | A required section is missing in a provider configuration
+| Invalid command syntax | A command has invalid syntax
+| Invalid template variable | A template variable is used incorrectly
+| Unsupported distribution | The provider does not support the current distribution
+| Missing binary | A required binary is not available
+|===
+
+== Best Practices
+
+* Run validation before attempting to run your configurations
+* Use the `--verbose` flag to get detailed information about validation issues
+* Fix all errors and warnings before proceeding with deployment
+* Validate both blueprints and providers to ensure complete compatibility
+* Use the validation output to improve your configuration files
+
+== See Also
+
+* link:Command-&-Flags[Commands and Flags]
+* link:../Blueprints/Overview[Blueprints Overview]
+* link:../Providers[Providers]
+* link:../Best-Practices[Best Practices]

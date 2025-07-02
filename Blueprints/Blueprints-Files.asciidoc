@@ -39,8 +39,10 @@ The following settings are available for the Files Blueprint:
 [cols="1,1,3", options="header"]
 |===
 | Setting | Required | Description
-| `name` | Yes | The name of the file or template.
-| `action` | Yes | The action to perform on the file or template. Valid values are `copy`, `move`, `delete`, `create`, `chmod`, `chown`, and `chgrp`.
+| `name` | Yes, if `names` is not provided | The name of the file or template.
+| `names` | Yes, if `name` is not provided | A list of file names to manage (allows batch operations).
+| `profiles` | No | List of profiles this file/template belongs to. If empty, file is always processed (base item).
+| `action` | Yes | The action to perform on the file or template. Valid values are `copy`, `move`, `delete`, `create`, `chmod`, `chown`, `chgrp`, and `symlink`.
 | `source` | No | The source path or URL of the file or template. Required for `copy` and `move` actions. Can be a local path or a URL.
 | `target` | Yes | The target path of the file or template. If it doesn't end with a '/', it's considered a rename operation.
 | `content` | No | The content of the file. Used for the `create` action.
@@ -83,22 +85,63 @@ Here are some examples of using the Files Blueprint for both regular files and t
 [source,yaml]
 ----
 files:
-  - name: config.ini
+  # Base files - always processed (no profiles field)
+  - name: global-config.ini
     action: copy
-    source: /path/to/source/config.ini
-    target: /path/to/destination/
-  - name: script.sh
-    action: chmod
-    target: /path/to/script.sh
+    source: ./config/
+    target: /etc/myapp/
+    elevated: true
+
+  - names:
+      - common.sh
+      - utils.sh
+    action: copy
+    source: ./scripts/
+    target: /usr/local/bin/
     mode: 0755
-  - name: remote-file.txt
+    elevated: true
+
+  # Development profile files
+  - name: dev-config.json
+    profiles:
+      - dev
+    action: create
+    target: /home/user/.config/myapp/
+    content: |
+      {
+        "debug": true,
+        "log_level": "debug"
+      }
+
+  - names:
+      - dev-script.sh
+      - debug-tools.sh
+    profiles:
+      - dev
     action: copy
-    source: https://example.com/files/remote-file.txt
-    target: /path/to/local/remote-file.txt
-  - name: Alacritty-Desktop.svg
+    source: ./dev-scripts/
+    target: /usr/local/bin/
+    mode: 0755
+    elevated: true
+
+  # Production profile files
+  - name: production.conf
+    profiles:
+      - production
     action: copy
-    source: ./src/desktop/
-    target: /usr/share/pixmaps/alacritty.svg
+    source: https://config.example.com/prod.conf
+    target: /etc/myapp/production.conf
+    elevated: true
+
+  - name: ssl-cert.pem
+    profiles:
+      - production
+    action: copy
+    source: ./certs/
+    target: /etc/ssl/certs/
+    owner: root
+    group: root
+    mode: 0644
     elevated: true
 ----
 
@@ -108,28 +151,53 @@ files:
 {
   "files": [
     {
-      "name": "config.ini",
+      "name": "global-config.ini",
       "action": "copy",
-      "source": "/path/to/source/config.ini",
-      "target": "/path/to/destination/"
+      "source": "./config/",
+      "target": "/etc/myapp/",
+      "elevated": true
     },
     {
-      "name": "script.sh",
-      "action": "chmod",
-      "target": "/path/to/script.sh",
-      "mode": 493
+      "names": ["common.sh", "utils.sh"],
+      "action": "copy",
+      "source": "./scripts/",
+      "target": "/usr/local/bin/",
+      "mode": 493,
+      "elevated": true
     },
     {
-      "name": "remote-file.txt",
-      "action": "copy",
-      "source": "https://example.com/files/remote-file.txt",
-      "target": "/path/to/local/remote-file.txt"
+      "name": "dev-config.json",
+      "profiles": ["dev"],
+      "action": "create",
+      "target": "/home/user/.config/myapp/",
+      "content": "{\n  \"debug\": true,\n  \"log_level\": \"debug\"\n}"
     },
     {
-      "name": "Alacritty-Desktop.svg",
+      "names": ["dev-script.sh", "debug-tools.sh"],
+      "profiles": ["dev"],
       "action": "copy",
-      "source": "./src/desktop/",
-      "target": "/usr/share/pixmaps/alacritty.svg",
+      "source": "./dev-scripts/",
+      "target": "/usr/local/bin/",
+      "mode": 493,
+      "elevated": true
+    },
+    {
+      "name": "production.conf",
+      "profiles": ["production"],
+      "action": "copy",
+      "source": "https://config.example.com/prod.conf",
+      "target": "/etc/myapp/production.conf",
+      "elevated": true
+    },
+    {
+      "name": "ssl-cert.pem",
+      "profiles": ["production"],
+      "action": "copy",
+      "source": "./certs/",
+      "target": "/etc/ssl/certs/",
+      "owner": "root",
+      "group": "root",
+      "mode": 420,
       "elevated": true
     }
   ]
@@ -139,29 +207,62 @@ files:
 .TOML
 [source,toml]
 ----
+# Base files - always processed (no profiles field)
 [[files]]
-name = "config.ini"
+name = "global-config.ini"
 action = "copy"
-source = "/path/to/source/config.ini"
-target = "/path/to/destination/"
+source = "./config/"
+target = "/etc/myapp/"
+elevated = true
 
 [[files]]
-name = "script.sh"
-action = "chmod"
-target = "/path/to/script.sh"
+names = ["common.sh", "utils.sh"]
+action = "copy"
+source = "./scripts/"
+target = "/usr/local/bin/"
 mode = 0o755
+elevated = true
+
+# Development profile files
+[[files]]
+name = "dev-config.json"
+profiles = ["dev"]
+action = "create"
+target = "/home/user/.config/myapp/"
+content = """
+{
+  "debug": true,
+  "log_level": "debug"
+}
+"""
 
 [[files]]
-name = "remote-file.txt"
+names = ["dev-script.sh", "debug-tools.sh"]
+profiles = ["dev"]
 action = "copy"
-source = "https://example.com/files/remote-file.txt"
-target = "/path/to/local/remote-file.txt"
+source = "./dev-scripts/"
+target = "/usr/local/bin/"
+mode = 0o755
+elevated = true
+
+# Production profile files
+[[files]]
+name = "production.conf"
+profiles = ["production"]
+action = "copy"
+source = "https://config.example.com/prod.conf"
+target = "/etc/myapp/production.conf"
+elevated = true
 
 [[files]]
-name = "Alacritty-Desktop.svg"
+name = "ssl-cert.pem"
+profiles = ["production"]
 action = "copy"
-source = "./src/desktop/"
-target = "/usr/share/pixmaps/alacritty.svg"
+source = "./certs/"
+target = "/etc/ssl/certs/"
+owner = "root"
+group = "root"
+mode = 0o644
 elevated = true
 ----
 
@@ -171,16 +272,50 @@ elevated = true
 [source,yaml]
 ----
 templates:
-  - name: nginx.conf
+  # Base template - always processed (no profiles field)
+  - name: app.conf
     action: create
-    source: /path/to/templates/nginx.conf.tmpl
-    target: /etc/nginx/nginx.conf
+    source: ./templates/
+    target: /etc/myapp/app.conf
     owner: root
     group: root
     mode: 0644
+    elevated: true
+    variables:
+      app_name: MyApplication
+      log_level: info
+
+  # Development profile template
+  - name: nginx-dev.conf
+    profiles:
+      - dev
+    action: create
+    source: ./templates/
+    target: /etc/nginx/sites-available/dev.conf
+    owner: root
+    group: root
+    mode: 0644
+    elevated: true
+    variables:
+      server_name: dev.example.com
+      port: 3000
+      debug: true
+
+  # Production profile template
+  - name: nginx-prod.conf
+    profiles:
+      - production
+    action: create
+    source: ./templates/
+    target: /etc/nginx/sites-available/prod.conf
+    owner: root
+    group: root
+    mode: 0644
+    elevated: true
     variables:
       server_name: example.com
       port: 80
+      ssl_enabled: true
 ----
 
 .JSON

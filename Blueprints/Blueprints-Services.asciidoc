@@ -21,6 +21,7 @@ Each service object in the Services Blueprint can have the following properties:
 |===
 | Property | Required | Description
 | `name` | Yes | The name of the service
+| `profiles` | No | List of profiles this service belongs to. If empty, service is always managed (base item)
 | `action` | Yes | The action to perform on the service (start, stop, enable, disable, restart, reload, status, create, delete)
 | `elevated` | No | Whether the service requires elevated privileges (default: false)
 | `target` | No | The target file for the service (used with create and delete actions)
@@ -61,11 +62,39 @@ Here are a few examples of using the Services Blueprint in different formats:
 [source, yaml]
 ----
 services:
+  # Base services - always managed (no profiles field)
   - name: nginx
     action: start
     elevated: true
+
+  - name: ssh
+    action: enable
+    elevated: true
+
+  # Development profile services
+  - name: docker
+    profiles:
+      - dev
+    action: start
+    elevated: true
+
   - name: mysql
-    action: stop
+    profiles:
+      - dev
+    action: enable
+    elevated: true
+
+  # Production profile services
+  - name: postgresql
+    profiles:
+      - production
+    action: start
+    elevated: true
+
+  - name: redis
+    profiles:
+      - production
+    action: enable
     elevated: true
 ----
 
@@ -80,8 +109,32 @@ services:
       "elevated": true
     },
     {
+      "name": "ssh",
+      "action": "enable",
+      "elevated": true
+    },
+    {
+      "name": "docker",
+      "profiles": ["dev"],
+      "action": "start",
+      "elevated": true
+    },
+    {
       "name": "mysql",
-      "action": "stop",
+      "profiles": ["dev"],
+      "action": "enable",
+      "elevated": true
+    },
+    {
+      "name": "postgresql",
+      "profiles": ["production"],
+      "action": "start",
+      "elevated": true
+    },
+    {
+      "name": "redis",
+      "profiles": ["production"],
+      "action": "enable",
       "elevated": true
     }
   ]
@@ -91,14 +144,41 @@ services:
 === TOML
 [source, toml]
 ----
+# Base services - always managed (no profiles field)
 [[services]]
 name = "nginx"
 action = "start"
 elevated = true
 
 [[services]]
+name = "ssh"
+action = "enable"
+elevated = true
+
+# Development profile services
+[[services]]
+name = "docker"
+profiles = ["dev"]
+action = "start"
+elevated = true
+
+[[services]]
 name = "mysql"
-action = "stop"
+profiles = ["dev"]
+action = "enable"
+elevated = true
+
+# Production profile services
+[[services]]
+name = "postgresql"
+profiles = ["production"]
+action = "start"
+elevated = true
+
+[[services]]
+name = "redis"
+profiles = ["production"]
+action = "enable"
 elevated = true
 ----
 

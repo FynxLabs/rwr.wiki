@@ -12,6 +12,13 @@
 * link:Command-&-Flags[CLI & Flags]
 * link:Configuration[Config File]
 * link:CLI/Validate[Validate Command]
+* link:CLI/Profiles[Profiles Command]
+
+***
+
+== Profiles System
+* link:Profiles[Profile System Overview]
+* link:Profile-Best-Practices[Profile Best Practices]
 
 ***
 

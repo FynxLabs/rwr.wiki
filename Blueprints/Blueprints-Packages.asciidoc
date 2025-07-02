@@ -6,21 +6,31 @@ The Packages Blueprint has the following structure:
 [source, yaml]
 ----
 packages:
+  # Single package with base installation (no profiles)
   - name: package1
     action: install
     package_manager: apt
     elevated: true
-    args: ["--no-install-recommends"]
+    args:
+      - "--no-install-recommends"
+
+  # Single package removal
   - name: package2
     action: remove
     package_manager: brew
+
+  # Multiple packages with profiles
   - names:
       - package3
       - package4
     action: install
     package_manager: chocolatey
+    profiles:
+      - work
     elevated: false
-    args: ["--params", "'/NoDesktopShortcut'"]
+    args:
+      - "--params"
+      - "'/NoDesktopShortcut'"
 ----
 
 == Blueprint Settings
@@ -35,6 +45,7 @@ The Packages Blueprint supports the following settings:
 | `package_manager` | No | The package manager to use (e.g., `apt`, `brew`, `chocolatey`)
 | `elevated` | No | Whether to run the package manager with elevated privileges (default: `false`)
 | `args` | No | Additional arguments to pass to the package manager (as a list of strings)
+| `profiles` | No | List of profiles this package belongs to. If empty, package is always installed (base item)
 |===
 
 Note that you must provide either `name` or `names` for each package entry. If both are provided, `names` will take precedence.
@@ -63,18 +74,38 @@ Here are some examples of using the Packages Blueprint in different formats:
 [source, yaml]
 ----
 packages:
-  - name: git
+  # Base packages - always installed (no profiles field)
+  - names:
+      - git
+      - curl
+      - vim
     action: install
     package_manager: apt
     elevated: true
-    args: ["--no-install-recommends"]
+    args:
+      - "--no-install-recommends"
+
+  # Development profile packages
+  - names:
+      - nodejs
+      - python3
+      - docker
+    profiles:
+      - dev
+    action: install
+    package_manager: apt
+
+  # Work profile packages with multiple package managers
   - names:
       - visual-studio-code
       - google-chrome
       - brave-browser
+    profiles:
+      - work
     action: install
     package_manager: brew
-    args: ["--cask"]
+    args:
+      - "--cask"
 ----
 
 === JSON
@@ -83,18 +114,34 @@ packages:
 {
   "packages": [
     {
-      "name": "git",
+      "names": [
+        "git",
+        "curl",
+        "vim"
+      ],
       "action": "install",
       "package_manager": "apt",
       "elevated": true,
-      "args": ["--no-install-recommends"]
+      "args": [
+        "--no-install-recommends"
+      ]
+    },
+    {
+      "names": [
+        "nodejs",
+        "python3",
+        "docker"
+      ],
+      "profiles": ["dev"],
+      "action": "install",
+      "package_manager": "apt"
     },
     {
       "names": [
         "visual-studio-code",
-        "google-chrome",
-        "brave-browser"
+        "google-chrome"
       ],
+      "profiles": ["work"],
       "action": "install",
       "package_manager": "brew",
       "args": ["--cask"]
@@ -106,15 +153,25 @@ packages:
 === TOML
 [source, toml]
 ----
+# Base packages - always installed (no profiles field)
 [[packages]]
-name = "git"
+names = ["git", "curl", "vim"]
 action = "install"
 package_manager = "apt"
 elevated = true
 args = ["--no-install-recommends"]
 
+# Development profile packages
+[[packages]]
+names = ["nodejs", "python3", "docker"]
+profiles = ["dev"]
+action = "install"
+package_manager = "apt"
+
+# Work profile packages
 [[packages]]
 names = ["visual-studio-code", "google-chrome", "brave-browser"]
+profiles = ["work"]
 action = "install"
 package_manager = "brew"
 args = ["--cask"]

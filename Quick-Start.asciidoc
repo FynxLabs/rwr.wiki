@@ -46,10 +46,22 @@ mkdir blueprints
 [source, yaml]
 ----
 packages:
-  - name: git
+  # Base packages - always installed (using names for multiple packages)
+  - names: [git, curl, wget, htop]
     action: install
-  - name: curl
+
+  # Development profile packages (mix of single and multiple)
+  - names: [docker, nodejs, npm, python3]
     action: install
+    profiles: [development]
+  - name: code
+    action: install
+    profiles: [development, web]
+
+  # Work profile packages
+  - names: [slack, zoom, teams]
+    action: install
+    profiles: [work]
 ----
 
 == Running Your First Blueprint
@@ -68,17 +80,42 @@ cd my-rwr-config
 ----
 rwr all
 ----
++
+This will install only the base packages (git and curl).
 
-RWR will now process the `packages.yaml` blueprint and install the specified packages (git and curl) using the default package manager for your system.
+3. To install packages for specific profiles, use the `--profile` flag:
++
+[source, bash]
+----
+# Install base packages + development profile
+rwr all --profile development
+
+# Install base packages + work profile
+rwr all --profile work
+
+# Install multiple profiles
+rwr all --profile development --profile work
+----
+
+4. To see what profiles are available in your configuration:
++
+[source, bash]
+----
+rwr profiles
+----
+
+RWR will now process the `packages.yaml` blueprint and install the appropriate packages based on your selected profiles.
 
 == Next Steps
 Congratulations! You have successfully installed RWR, set up a basic configuration, and run your first blueprint.
 
 Next, you can:
 
+- Learn about the link:Profiles[Profile System] to organize your configurations for different contexts and environments.
 - Explore the link:blueprints/overview[Blueprints Overview] to learn more about the different blueprint types and their capabilities.
 - Customize your configuration by adding more blueprints and adjusting the `init.yaml` file.
 - Learn how to use link:variables[Variables] to make your blueprints more dynamic and reusable.
 - Discover link:best-practices[Best Practices] for organizing and managing your RWR configurations.
+- Review link:Profile-Best-Practices[Profile Best Practices] for practical organizational tips.
 
 If you encounter any issues or have questions, please refer to the link:troubleshooting[Troubleshooting] section or reach out to the RWR community for support.

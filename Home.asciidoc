@@ -3,14 +3,22 @@ Welcome to the Rinse, Wash, Repeat (RWR) documentation! This wiki aims to provid
 toc::[]
 
 == Introduction
-RWR is a powerful and flexible configuration management tool designed for those who like to hop around and reinstall frequently, regardless of whether it's Linux, macOS, or Windows. It simplifies the process of setting up and maintaining your system by using blueprint-based configurations.
+RWR is a powerful and flexible configuration management tool designed for those who like to hop around and reinstall frequently, regardless of whether it's Linux, macOS, or Windows. It simplifies the process of setting up and maintaining your system by using blueprint-based configurations with an advanced profile system for selective installation.
 
 == Quick Start Guide
 * link:Quick-Start[Quick Start Guide]: Get up and running with RWR quickly by following this concise guide.
 
+== Profile System
+RWR's profile system allows you to organize and selectively install packages and configurations based on different contexts, environments, or use cases.
+
+* link:Profiles[Profile System Overview]: Complete guide to understanding and using profiles
+* link:CLI/Profiles[Profile CLI Commands]: Command-line reference for profile usage
+* link:Profile-Best-Practices[Profile Best Practices]: Practical organizational tips and examples
+
 == How the CLI Works
 * link:CLI/Command-&-Flags[Commands and Flags]: Learn about the available commands in the RWR CLI and their respective flags.
 * link:CLI/Configuration[Configuration File]: Understand how to configure RWR through the configuration file.
+* link:CLI/Profiles[Profile Commands]: Profile-specific CLI commands and flags.
 
 == The Init File
 The link:Init-File[Init File] is the main entry point for your blueprints and defines the order of execution. This section will cover its structure and functionality.

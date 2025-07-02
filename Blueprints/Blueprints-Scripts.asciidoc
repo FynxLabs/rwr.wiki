@@ -7,17 +7,37 @@ The Scripts blueprint follows the same structure as other blueprints in RWR. It 
 [source, yaml]
 ----
 scripts:
-  - name: example_script
-    description: "An example script"
-    source: scripts/example.sh
+  # Base script - always runs (no profiles field)
+  - name: setup_common
+    description: "Common setup script"
+    source: scripts/common_setup.sh
     action: run
+    exec: bash
     elevated: true
-  - name: another_script
-    description: "Another example script"
+    log: setup
+
+  # Development profile script
+  - name: dev_environment
+    description: "Setup development environment"
+    profiles:
+      - dev
     content: |
       #!/bin/bash
-      echo "Hello, World!"
+      echo "Setting up development environment..."
+      export NODE_ENV=development
     action: run
+    exec: bash
+    args: "--verbose"
+
+  # Work profile script with custom executor
+  - name: work_tools
+    description: "Install work-specific tools"
+    profiles:
+      - work
+    source: scripts/work_setup.py
+    action: run
+    exec: python
+    elevated: false
 ----
 
 === JSON Example
@@ -26,17 +46,31 @@ scripts:
 {
   "scripts": [
     {
-      "name": "example_script",
-      "description": "An example script",
-      "source": "scripts/example.sh",
+      "name": "setup_common",
+      "description": "Common setup script",
+      "source": "scripts/common_setup.sh",
       "action": "run",
-      "elevated": true
+      "exec": "bash",
+      "elevated": true,
+      "log": "setup"
     },
     {
-      "name": "another_script",
-      "description": "Another example script",
-      "content": "#!/bin/bash\necho \"Hello, World!\"",
-      "action": "run"
+      "name": "dev_environment",
+      "description": "Setup development environment",
+      "profiles": ["dev"],
+      "content": "#!/bin/bash\necho \"Setting up development environment...\"\nexport NODE_ENV=development",
+      "action": "run",
+      "exec": "bash",
+      "args": "--verbose"
+    },
+    {
+      "name": "work_tools",
+      "description": "Install work-specific tools",
+      "profiles": ["work"],
+      "source": "scripts/work_setup.py",
+      "action": "run",
+      "exec": "python",
+      "elevated": false
     }
   ]
 }
@@ -45,21 +79,39 @@ scripts:
 === TOML Example
 [source, toml]
 ----
+# Base script - always runs (no profiles field)
 [[scripts]]
-name = "example_script"
-description = "An example script"
-source = "scripts/example.sh"
+name = "setup_common"
+description = "Common setup script"
+source = "scripts/common_setup.sh"
 action = "run"
+exec = "bash"
 elevated = true
+log = "setup"
 
+# Development profile script
 [[scripts]]
-name = "another_script"
-description = "Another example script"
+name = "dev_environment"
+description = "Setup development environment"
+profiles = ["dev"]
 content = """
 #!/bin/bash
-echo "Hello, World!"
+echo "Setting up development environment..."
+export NODE_ENV=development
 """
 action = "run"
+exec = "bash"
+args = "--verbose"
+
+# Work profile script with custom executor
+[[scripts]]
+name = "work_tools"
+description = "Install work-specific tools"
+profiles = ["work"]
+source = "scripts/work_setup.py"
+action = "run"
+exec = "python"
+elevated = false
 ----
 
 == Blueprint Fields
@@ -69,11 +121,14 @@ The Scripts blueprint supports the following fields:
 |===
 | Field | Required | Description
 | `name` | Yes | The name of the script.
-| `description` | No | A description of the script.
-| `source` | No | The path to the script file.
-| `content` | No | The inline content of the script.
+| `profiles` | No | List of profiles this script belongs to. If empty, script always runs (base item).
 | `action` | Yes | The action to perform with the script. Currently, only `run` is supported.
+| `exec` | No | The script interpreter/executor (e.g., `bash`, `python`, `ruby`, `powershell`, `self`). Auto-detected if not specified.
+| `source` | No | The path to the script file (relative to blueprint directory).
+| `content` | No | The inline content of the script.
+| `args` | No | Additional arguments to pass to the script.
 | `elevated` | No | Whether to run the script with elevated privileges. Default is `false`.
+| `log` | No | Log name for script output.
 |===
 
 NOTE: Either the `source` or `content` field must be provided. If both are present, `source` takes precedence.

@@ -48,6 +48,44 @@ To keep your system maintainable with RWR, consider the following best practices
 
 5. Maintain a backup of your system configuration or create snapshots before applying significant changes to your local system.
 
+== Using Profiles Effectively
+Profiles allow you to organize and selectively install configurations based on different contexts. Consider these approaches:
+
+1. **Environment-based profiles**: Separate development, testing, and production configurations.
++
+[source, yaml]
+----
+packages:
+  # Always installed
+  - name: git
+    action: install
+  # Development only
+  - name: docker
+    action: install
+    profiles: [development]
+----
+
+2. **Role-based profiles**: Organize tools by user roles or responsibilities.
++
+[source, yaml]
+----
+packages:
+  # Developer tools
+  - name: vscode
+    action: install
+    profiles: [developer]
+  # Designer tools
+  - name: figma
+    action: install
+    profiles: [designer]
+----
+
+3. **Use meaningful profile names**: Choose names that make sense to you and your team. There are no naming restrictions - use whatever works for your context.
+
+4. **Document your profiles**: Add comments explaining what each profile is intended for.
+
+5. **Test profile combinations**: Use `--dry-run` to preview what will be installed before running commands.
+
 == Security Considerations
 When working with RWR, keep the following security best practices in mind:
 
